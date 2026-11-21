@@ -1,0 +1,87 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+---
+<BaseLayout title="The nets · living painting test — Shunnoh" noindex={true}>
+  <main class="lv">
+    <header class="lv-bar">
+      <a href="/stories/guest-of-onam/" class="lv-bar__mark">Shunnoh</a>
+      <button class="lv-sound" id="sound-toggle" type="button" aria-pressed="false">
+        <span class="lv-sound__dot" aria-hidden="true"></span><span class="onam-sound__label">Sound off</span>
+      </button>
+    </header>
+
+    <section class="lv-intro">
+      <p class="lv-label">Fold 1 · Test scene</p>
+      <h1 class="lv-title">The nets, <em>as a living painting</em></h1>
+      <p class="lv-note">One painting, brought to life: the water flows, the leaves sway, the clouds drift, the net dips into the river. Move across the water. Brush the hyacinth.</p>
+      <p class="lv-hint">Scroll</p>
+    </section>
+
+    <section id="living" class="lv-fold" aria-label="The Chinese fishing nets of Fort Kochi">
+      <div class="lv-stage" id="living-stage">
+        <canvas id="living-gl" role="img" aria-label="The Chinese fishing nets of Fort Kochi in clear afternoon light; a net dips into the river and rises"></canvas>
+        <canvas id="living-birds" aria-hidden="true"></canvas>
+        <div class="lv-wash" aria-hidden="true"></div>
+
+        <div class="lcap" data-in="3" data-out="30">
+          <p class="lcap__label">01 · Arriving by water</p>
+          <p class="lcap__line">And then the iconic Chinese nets appear, hanging on the shore,</p>
+        </div>
+        <div class="lcap lcap--hint" data-in="34" data-out="66">
+          <p class="lcap__hint">Touch the water</p>
+        </div>
+        <div class="lcap" data-in="78" data-out="101">
+          <p class="lcap__line lcap__line--big">signalling you have arrived.</p>
+        </div>
+        <div class="lv-frame" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section class="lv-after">
+      <p class="lv-label">Compare</p>
+      <p class="lv-note"><a href="/stories/guest-of-onam/">The first version of Fold 1</a></p>
+    </section>
+  </main>
+
+  <style is:global>
+    html { scroll-behavior: auto !important; }
+    .lv { --gold: #c9a24a; --parchment: #f5f0e8; --ink: #1a1714; --stone: #8a8175; --terracotta: #b8704b; background: var(--parchment); color: var(--ink); }
+    .lv-bar { position: fixed; inset: 0 0 auto 0; z-index: 40; display: flex; justify-content: space-between; align-items: center; padding: 22px clamp(24px, 4vw, 56px); pointer-events: none; }
+    .lv-bar > * { pointer-events: auto; }
+    .lv-bar__mark { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 26px; color: var(--ink); text-decoration: none; }
+    .lv-sound { display: inline-flex; align-items: center; gap: 9px; font: 400 11px/1 "DM Sans", sans-serif; letter-spacing: 2px; text-transform: uppercase; color: var(--ink);
+      background: rgba(245, 240, 232, 0.7); border: 1px solid rgba(201, 162, 74, 0.5); border-radius: 999px; padding: 9px 15px 9px 13px; cursor: pointer; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+    .lv-sound__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--stone); }
+    .lv-sound[aria-pressed="true"] .lv-sound__dot { background: var(--terracotta); box-shadow: 0 0 0 4px rgba(184, 112, 75, 0.18); }
+
+    .lv-intro, .lv-after { min-height: 70vh; display: flex; flex-direction: column; justify-content: center; padding: 120px clamp(28px, 8vw, 140px) 80px; max-width: 54rem; }
+    .lv-after { min-height: 40vh; }
+    .lv-label, .lcap__label { font: 400 11px/1.4 "DM Sans", sans-serif; letter-spacing: 2.4px; text-transform: uppercase; color: var(--terracotta); }
+    .lv-title { font-family: "Playfair Display", Georgia, serif; font-weight: 400; font-size: clamp(2.6rem, 5.6vw, 4.8rem); line-height: 1.05; letter-spacing: -0.02em; margin: 14px 0 22px; }
+    .lv-title em { font-style: italic; color: var(--terracotta); }
+    .lv-note { font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(1.15rem, 1.5vw, 1.4rem); line-height: 1.65; color: #4a443c; max-width: 34rem; }
+    .lv-note a { color: var(--terracotta); text-underline-offset: 5px; }
+    .lv-hint, .lcap__hint { font: 400 11px/1 "DM Sans", sans-serif; letter-spacing: 2px; text-transform: uppercase; color: var(--stone); margin-top: 28px; }
+
+    .lv-fold { position: relative; height: 520vh; }
+    .lv-stage { position: sticky; top: 0; height: 100vh; height: 100dvh; overflow: hidden; background: #cfd8d6; touch-action: pan-y; }
+    #living-gl, #living-birds { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    #living-birds { pointer-events: none; filter: blur(0.35px); }
+    /* soft parchment light behind the captions instead of glowing text */
+    .lv-wash { position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse 60% 48% at 14% 16%, rgba(246, 241, 232, 0.62), rgba(246, 241, 232, 0) 70%); }
+    .lv-frame { position: absolute; inset: 0; pointer-events: none; border: 9px solid var(--parchment);
+      box-shadow: inset 0 0 0 2px rgba(201, 162, 74, 0.85), inset 0 0 0 5px var(--parchment), inset 0 0 0 6px rgba(201, 162, 74, 0.55); }
+
+    .lcap { position: absolute; left: clamp(32px, 7vw, 120px); top: clamp(104px, 16vh, 180px); max-width: min(30rem, calc(100vw - 64px)); opacity: 0; visibility: hidden; }
+    .lcap__line { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 500; font-size: clamp(1.45rem, 2.2vw, 2.05rem); line-height: 1.4; color: var(--ink); margin-top: 12px; }
+    .lcap__line--big { font-size: clamp(2.1rem, 4.2vw, 3.6rem); line-height: 1.12; }
+    .lcap--hint { top: auto; bottom: clamp(56px, 10vh, 110px); }
+    .lcap__hint::before { content: ""; display: inline-block; width: 22px; height: 1px; background: var(--gold); vertical-align: middle; margin-right: 10px; }
+    @media (max-width: 760px) { .lv-bar { padding: 18px 20px; } .lcap { top: 88px; } }
+  </style>
+
+  <script>
+    import "../../../scripts/onam-living.ts";
+  </script>
+</BaseLayout>

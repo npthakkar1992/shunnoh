@@ -1,0 +1,255 @@
+/* ============================================================
+   The Guest of Onam — story styles
+   Builds on Shunnoh tokens from global.css. Story accent: kasavu gold.
+   ============================================================ */
+html { scroll-behavior: auto !important; }
+
+.onam {
+  --gold: #c9a24a;
+  --gold-soft: rgba(201, 162, 74, 0.55);
+  --parchment: #f5f0e8;
+  --ink: #1a1714;
+  --stone: #8a8175;
+  --terracotta: #b8704b;
+  --glow: 0 0 22px rgba(250, 248, 244, 0.95), 0 0 6px rgba(250, 248, 244, 0.85);
+  background: var(--parchment);
+  color: var(--ink);
+}
+.onam img { display: block; max-width: none; user-select: none; -webkit-user-drag: none; }
+
+/* ---------- Top bar ---------- */
+.onam-bar {
+  position: fixed; inset: 0 0 auto 0; z-index: 60;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 22px clamp(24px, 4vw, 56px); pointer-events: none;
+}
+.onam-bar > * { pointer-events: auto; }
+.onam-bar__mark {
+  font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 26px; line-height: 1;
+  color: var(--ink); text-shadow: var(--glow); text-decoration: none;
+}
+.onam-sound {
+  display: inline-flex; align-items: center; gap: 9px;
+  font-family: "DM Sans", sans-serif; font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--ink); background: rgba(245, 240, 232, 0.82); border: 1px solid var(--gold-soft);
+  border-radius: 999px; padding: 9px 15px 9px 13px; cursor: pointer;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  transition: background 300ms ease, border-color 300ms ease;
+}
+.onam-sound:hover { background: var(--parchment); border-color: var(--gold); }
+.onam-sound__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--stone); transition: background 300ms ease, box-shadow 300ms ease; }
+.onam-sound[aria-pressed="true"] .onam-sound__dot { background: var(--terracotta); box-shadow: 0 0 0 4px rgba(184, 112, 75, 0.18); }
+
+/* ---------- Shared type ---------- */
+.onam-label, .cap__label {
+  font-family: "DM Sans", sans-serif; font-size: 11px; letter-spacing: 2.4px; text-transform: uppercase; color: var(--terracotta);
+}
+.onam-hint, .cap__hint {
+  font-family: "DM Sans", sans-serif; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--stone);
+}
+
+/* ---------- Opening ---------- */
+.onam-open {
+  position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden;
+  display: flex; align-items: center; padding: 120px clamp(28px, 8vw, 140px) 90px;
+}
+.onam-open__garland { position: absolute; top: -34px; left: 54%; width: max(54vw, 560px); transform: translateX(-50%); }
+.onam-open__pookalam {
+  position: absolute; right: -9vh; top: 54%; width: min(74vh, 44vw); margin-top: calc(min(74vh, 44vw) / -2);
+  animation: onam-turn 160s linear infinite; filter: saturate(0.92);
+}
+@keyframes onam-turn { to { transform: rotate(360deg); } }
+.onam-open__inner { position: relative; z-index: 1; max-width: 33rem; margin-top: 6vh; }
+.onam-ml {
+  position: absolute; left: -0.06em; top: -0.62em; z-index: -1; margin: 0;
+  font-family: "Noto Serif Malayalam", serif; font-size: clamp(9rem, 22vw, 20rem); line-height: 1;
+  color: rgba(201, 162, 74, 0.16); white-space: nowrap; pointer-events: none;
+}
+.onam-title {
+  font-family: "Playfair Display", Georgia, serif; font-weight: 400; letter-spacing: -0.02em; line-height: 1.02;
+  font-size: clamp(3.2rem, 7.4vw, 6.4rem); margin: 18px 0 26px;
+}
+.onam-title em, .cap__title em, .onam-next__title em { font-style: italic; color: var(--terracotta); }
+.onam-intro {
+  font-family: "Cormorant Garamond", Georgia, serif; font-weight: 400; font-size: clamp(1.2rem, 1.55vw, 1.45rem); line-height: 1.7;
+  color: #4a443c; text-shadow: var(--glow);
+}
+.onam-open__actions { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; margin: 34px 0 26px; }
+.onam-btn {
+  font-family: "DM Sans", sans-serif; font-size: 12px; letter-spacing: 2.2px; text-transform: uppercase;
+  color: var(--parchment); background: var(--terracotta); border: 1px solid var(--terracotta); border-radius: 999px;
+  padding: 15px 26px; cursor: pointer; transition: background 300ms ease, transform 300ms ease;
+}
+.onam-btn:hover { background: #9a5a38; transform: translateY(-1px); }
+.onam-btn--quiet { background: transparent; color: var(--ink); border-color: transparent; padding: 15px 4px; text-decoration: underline; text-decoration-color: var(--gold-soft); text-underline-offset: 6px; }
+.onam-btn--quiet:hover { background: transparent; text-decoration-color: var(--terracotta); }
+
+/* ---------- Fold + stage ---------- */
+.fold { position: relative; height: 1050vh; }
+.stage { position: sticky; top: 0; height: 100vh; height: 100dvh; overflow: hidden; background: #c9d6da; }
+.scene { position: absolute; inset: 0; overflow: hidden; visibility: hidden; }
+#sc-city { visibility: visible; }
+.scene.wipe {
+  --w: 0;
+  -webkit-mask-image: linear-gradient(to left, #000 calc(var(--w) * 130% - 30%), transparent calc(var(--w) * 130%));
+          mask-image: linear-gradient(to left, #000 calc(var(--w) * 130% - 30%), transparent calc(var(--w) * 130%));
+}
+.scene.wipe.is-full { -webkit-mask-image: none; mask-image: none; }
+
+/* The painted backdrop: a 16:9 box that always over-covers the stage so it can pan */
+.pan {
+  --pw: max(186vh, 112vw);
+  position: absolute; width: var(--pw); height: calc(var(--pw) * 9 / 16);
+  left: calc(50% - var(--pw) / 2); top: calc(50% - var(--pw) * 9 / 32);
+  will-change: transform;
+}
+.pan .bg { width: 100%; height: 100%; object-fit: cover; }
+.pan--zoom .bg { transform: scale(1.3); transform-origin: 0% 62%; filter: blur(2.2px) saturate(0.85); }
+.pan--zoom::after { content: ""; position: absolute; inset: -20%; background: rgba(240, 232, 214, 0.3); }
+
+/* ---------- 1a. City ---------- */
+.walker, .auto {
+  position: absolute; left: 0; bottom: -9vh; height: 52vh; width: auto;
+  filter: saturate(0.88) contrast(0.94) brightness(0.97) blur(0.7px) drop-shadow(0 1.2vh 1.4vh rgba(26, 23, 20, 0.28)); will-change: transform;
+}
+.walker--2, .walker--4 { height: 46vh; bottom: -11vh; }
+.auto { height: 34vh; bottom: -6vh; }
+
+/* ---------- 1b. Cabin ---------- */
+#sc-cabin { background: #2c3a3d; }
+.doorway { position: absolute; left: 55.2%; top: 31.5%; width: 24.6%; height: 66.5%; overflow: hidden; }
+.doorway img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 70%; }
+
+/* ---------- 2. Hyacinth ---------- */
+.clumps { position: absolute; inset: 0; pointer-events: none; }
+.clump { position: absolute; left: calc(var(--l) * var(--cs, 1)); bottom: calc(var(--b) * var(--cs, 1)); width: calc(var(--s) * var(--cs, 1)); will-change: transform; }
+.clump img { width: 100%; height: auto; animation: onam-bob var(--d, 5s) ease-in-out infinite alternate; transform-origin: 50% 90%; }
+@keyframes onam-bob { from { transform: translateY(0) rotate(-1.4deg); } to { transform: translateY(-1.1vh) rotate(1.6deg); } }
+.clump--a { --l: -6vh;  --b: -9vh;  --s: 62vh; --d: 5.2s; }
+.clump--b { --l: 42vh;  --b: -11vh; --s: 44vh; --d: 4.1s; }
+.clump--c { --l: 78vh;  --b: 3vh;   --s: 40vh; --d: 6s; }
+.clump--d { --l: 112vh; --b: -3vh;  --s: 24vh; --d: 3.6s; }
+.clump--e { --l: 128vh; --b: -12vh; --s: 58vh; --d: 5.6s; }
+.clump--f { --l: 176vh; --b: -8vh;  --s: 40vh; --d: 4.4s; }
+.clump--g { --l: 150vh; --b: 6vh;   --s: 34vh; --d: 6.4s; }
+.clump--a img, .clump--b img, .clump--e img, .clump--f img { filter: saturate(0.82) contrast(0.94) blur(0.4px); }
+.kingfisher { position: absolute; left: 0; top: 44vh; width: 15vh; height: auto; transform: scaleX(-1); will-change: transform; }
+
+/* ---------- 3. Trees ---------- */
+.cloud { position: absolute; left: 0; height: auto; opacity: 0.9; will-change: transform; }
+.cloud--1 { top: 3vh; width: 62vh; }
+.cloud--2 { top: 14vh; width: 40vh; opacity: 0.8; }
+.canoe { position: absolute; left: 0; bottom: 30vh; width: 42vh; height: auto; filter: saturate(0.8); will-change: transform; }
+
+/* ---------- 4. Port ---------- */
+.kite { position: absolute; left: 0; top: 13vh; width: 24vh; height: auto; will-change: transform; }
+.kite--2 { top: 16vh; width: 20vh; }
+.tug { position: absolute; left: 0; bottom: 29vh; width: 17vh; height: auto; will-change: transform; }
+.ship { position: absolute; left: 0; bottom: 1.5vh; width: 128vh; will-change: transform; }
+.ship__hull {
+  position: relative; width: 100%; height: auto; pointer-events: none;
+  -webkit-mask-image: linear-gradient(#000 80%, transparent 99%); mask-image: linear-gradient(#000 80%, transparent 99%);
+}
+.ship__deck { position: absolute; inset: 0; }
+.ctr {
+  position: absolute; width: 9.4%; aspect-ratio: 2.2 / 1; padding: 0; border: 0; background: none; cursor: pointer;
+  left: calc(27% + var(--c) * 9.5%); bottom: calc(49% + var(--r) * 13.6%);
+}
+.ctr img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity 260ms ease, transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+.ctr__candy { opacity: 0; transform: scale(0.6) rotate(8deg); }
+.ctr.is-candy { z-index: 3; }
+.ctr.is-candy .ctr__box { opacity: 0; transform: scale(0.8); }
+.ctr.is-candy .ctr__candy { opacity: 1; transform: scale(1.32) rotate(-7deg); }
+
+/* ---------- 5a. Nets ---------- */
+.rig {
+  --k: 1;
+  position: absolute; right: -4vh; bottom: 3vh; width: calc(126vh * var(--k)); height: calc(72vh * var(--k));
+  transform: scaleX(-1);
+}
+.rig__platform { position: absolute; left: 0; bottom: 0; width: 58%; height: auto; }
+.rig__arm { position: absolute; left: 47.6%; bottom: 26%; width: 78%; aspect-ratio: 2286 / 1160; transform-origin: 3% 93%; will-change: transform; }
+.rig__frame { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rig__mesh { position: absolute; left: 37%; top: 45%; width: 65%; height: auto; opacity: 0.86; }
+.rig__man { position: absolute; left: 31%; bottom: 29%; height: 21%; width: auto; }
+.water-front {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 15vh; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(74, 104, 112, 0) 0%, rgba(74, 104, 112, 0.78) 55%, rgba(58, 86, 94, 0.92) 100%);
+}
+
+/* ---------- Overlays ---------- */
+.ripples { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 20; pointer-events: none; }
+.grain {
+  position: absolute; inset: -50%; z-index: 21; pointer-events: none; opacity: 0.11; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.2  0 0 0 0 0.18  0 0 0 0 0.15  0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.kasavu {
+  position: absolute; inset: 0; z-index: 30; pointer-events: none; border: 9px solid var(--parchment);
+  box-shadow: inset 0 0 0 3px var(--gold), inset 0 0 0 6px var(--parchment), inset 0 0 0 7px rgba(201, 162, 74, 0.75);
+}
+
+/* ---------- Captions ---------- */
+.caps { position: absolute; inset: 0; z-index: 25; pointer-events: none; }
+.cap {
+  position: absolute; left: clamp(30px, 6.5vw, 110px); top: clamp(96px, 15vh, 170px);
+  max-width: min(33rem, calc(100vw - 60px)); opacity: 0; visibility: hidden;
+}
+.cap__title {
+  font-family: "Playfair Display", Georgia, serif; font-weight: 400; letter-spacing: -0.02em; line-height: 1.04;
+  font-size: clamp(2.6rem, 5.4vw, 4.6rem); margin: 12px 0 18px; text-shadow: var(--glow);
+}
+.cap__label { text-shadow: var(--glow); }
+.cap__line {
+  font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 500;
+  font-size: clamp(1.35rem, 2.05vw, 1.95rem); line-height: 1.42; color: var(--ink); text-shadow: var(--glow);
+}
+.cap--title .cap__line { font-size: clamp(1.15rem, 1.6vw, 1.5rem); font-weight: 400; color: #332e28; }
+.cap__hint { margin-top: 16px; color: var(--ink); text-shadow: var(--glow); }
+.cap__hint::before { content: ""; display: inline-block; width: 22px; height: 1px; background: var(--gold); vertical-align: middle; margin-right: 10px; }
+.cap--hint { top: auto; bottom: clamp(120px, 22vh, 220px); }
+.hint-coarse { display: none; }
+@media (hover: none) { .hint-fine { display: none; } .hint-coarse { display: inline; } }
+.cap--light .cap__line { color: var(--parchment); text-shadow: 0 0 24px rgba(20, 30, 32, 0.9), 0 0 6px rgba(20, 30, 32, 0.7); }
+.cap--narrow { max-width: min(23rem, calc(100vw - 60px)); }
+.cap--final .cap__line { font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.15; }
+
+/* ---------- Voyage progress ---------- */
+.voyage { position: absolute; left: 9vw; right: 9vw; bottom: 30px; height: 44px; z-index: 26; pointer-events: none; }
+.voyage__line { position: absolute; left: 0; right: 0; bottom: 14px; height: 1px; background: linear-gradient(to right, var(--gold), rgba(201, 162, 74, 0.5)); box-shadow: 0 0 6px rgba(250, 248, 244, 0.9); }
+.voyage__stop { position: absolute; bottom: 0; }
+.voyage__stop i { position: absolute; left: -3px; bottom: 11px; width: 7px; height: 7px; border-radius: 50%; background: var(--parchment); border: 1px solid var(--gold); }
+.voyage__stop b {
+  position: absolute; left: 0; bottom: -6px; transform: translateX(-50%); white-space: nowrap; font-weight: 400;
+  font-family: "DM Sans", sans-serif; font-size: 9.5px; letter-spacing: 1.8px; text-transform: uppercase; color: var(--ink); text-shadow: var(--glow);
+}
+.voyage__stop:first-of-type b { transform: none; }
+.voyage__boat { position: absolute; left: -26px; bottom: 13px; width: 52px; height: auto; filter: drop-shadow(0 1px 3px rgba(26, 23, 20, 0.35)); will-change: transform; }
+
+/* ---------- Next ---------- */
+.onam-next { padding: clamp(90px, 16vh, 180px) clamp(28px, 8vw, 140px); max-width: 60rem; margin: 0 auto; text-align: center; }
+.onam-next__title { font-family: "Playfair Display", Georgia, serif; font-weight: 400; font-size: clamp(2.6rem, 5.4vw, 4.6rem); letter-spacing: -0.02em; margin: 14px 0 20px; }
+.onam-next__line { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: clamp(1.25rem, 1.8vw, 1.6rem); line-height: 1.5; color: #4a443c; max-width: 36rem; margin: 0 auto 28px; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 760px) {
+  .onam-open { align-items: flex-end; padding-bottom: 70px; }
+  .onam-open__pookalam { right: -22vw; top: 30%; width: 88vw; margin-top: -44vw; opacity: 0.55; }
+  .onam-bar { padding: 18px 20px; }
+  .voyage { left: 28px; right: 28px; bottom: 22px; }
+  .voyage__stop b { display: none; }
+  .cap { top: 84px; }
+  .rig { --k: 0.56; right: -5vh; }
+  .ship { width: 96vh; }
+  .walker, .auto { height: 44vh; }
+  .walker--2, .walker--4 { height: 40vh; }
+}
+/* Tall, narrow screens: shrink the wide foreground pieces so they stay in frame */
+@media (max-aspect-ratio: 3/4) {
+  .clumps { --cs: 0.5; }
+  .rig { --k: 0.3; right: -2vh; bottom: 7vh; }
+  .ship { width: 78vh; }
+  .kite { width: 17vh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .clump img, .onam-open__pookalam { animation: none; }
+}

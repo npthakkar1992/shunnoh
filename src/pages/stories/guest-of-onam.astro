@@ -1,0 +1,210 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import "../../styles/onam.css";
+
+const A = "/stories/guest-of-onam/s01";
+const key = (n: string) => ({
+  src: `${A}/s01_key_${n}.webp`,
+  srcset: `${A}/s01_key_${n}-sm.webp 1400w, ${A}/s01_key_${n}.webp 2560w`,
+  sizes: "(max-aspect-ratio: 1/1) 190vh, 112vw",
+});
+const k1 = key("01-city"), k2 = key("02-doors"), k3 = key("03-hyacinth"),
+  k4 = key("04-trees"), k5 = key("05-port"), k6 = key("06-nets");
+
+// Containers on the cargo ship's deck: [row, column, colour 1-5]
+const containers = [
+  [0, 0, 1], [0, 1, 3], [0, 2, 2], [0, 3, 5], [0, 4, 4], [0, 5, 1], [0, 6, 2],
+  [1, 0, 4], [1, 1, 2], [1, 2, 5], [1, 3, 1], [1, 4, 3], [1, 5, 4],
+  [2, 1, 1], [2, 2, 3], [2, 3, 2], [2, 4, 5],
+];
+const stops = [
+  { t: 0, label: "Kochi" }, { t: 26.5, label: "Hyacinth" }, { t: 46, label: "The banks" },
+  { t: 62, label: "The port" }, { t: 81, label: "The nets" },
+];
+---
+<BaseLayout
+  title="The Guest of Onam — Shunnoh"
+  description="A trail through Kerala at Onam, from the temple that gave the festival its name to the river at Aranmula."
+  noindex={true}
+>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Malayalam:wght@400&display=swap" />
+
+  <main class="onam">
+    <header class="onam-bar">
+      <a href="/" class="onam-bar__mark" aria-label="Shunnoh — home">Shunnoh</a>
+      <button class="onam-sound" id="sound-toggle" type="button" aria-pressed="false">
+        <span class="onam-sound__dot" aria-hidden="true"></span>
+        <span class="onam-sound__label">Sound off</span>
+      </button>
+    </header>
+
+    <!-- ============ Opening ============ -->
+    <section class="onam-open" id="open">
+      <img class="onam-open__garland" src={`${A}/s01_city_marigold-garland.webp`} alt="" />
+      <img class="onam-open__pookalam" src={`${A}/s01_city_pookalam.webp`} alt="" />
+      <div class="onam-open__inner">
+        <p class="onam-ml" lang="ml" aria-hidden="true">ഓണം</p>
+        <p class="onam-label">A Shunnoh trail · Kerala</p>
+        <h1 class="onam-title">The Guest <em>of Onam</em></h1>
+        <p class="onam-intro">
+          Onam arrives smelling of wet earth drying in the sun. The monsoon has spent itself, the paddy is in,
+          the flowers are in full bloom, and all of Kerala is preparing for a guest: a king sent beneath the earth,
+          allowed once a year to come home.
+        </p>
+        <div class="onam-open__actions">
+          <button class="onam-btn" id="enter-sound" type="button">Step in, sound on</button>
+          <button class="onam-btn onam-btn--quiet" id="enter-quiet" type="button">Enter quietly</button>
+        </div>
+        <p class="onam-hint">Scroll to travel</p>
+      </div>
+    </section>
+
+    <!-- ============ Fold 1: Arriving by water ============ -->
+    <section class="fold" id="fold1" aria-label="Arriving by water">
+      <div class="stage" id="stage1">
+
+        <!-- 1a. The city -->
+        <div class="scene" id="sc-city">
+          <div class="pan"><img class="bg" {...k1} alt="Kochi's jetty at Onam, hung with marigolds, crowded with people in white and gold" fetchpriority="high" /></div>
+          <img class="walker walker--1" src={`${A}/s01_city_man-mundu_01.webp`} alt="" />
+          <img class="walker walker--2" src={`${A}/s01_city_woman-saree_01.webp`} alt="" />
+          <img class="walker walker--3" src={`${A}/s01_city_woman-saree_02.webp`} alt="" />
+          <img class="walker walker--4" src={`${A}/s01_city_man-mundu_02.webp`} alt="" />
+          <img class="auto" src={`${A}/s01_city_auto-rickshaw.webp`} alt="" />
+        </div>
+
+        <!-- 1b. Inside the boat: the doors slide shut -->
+        <div class="scene" id="sc-cabin">
+          <div class="pan" id="cabin-box">
+            <img class="bg" {...k2} alt="Inside the water metro, the doors closed on the festival outside" />
+            <div class="doorway" id="doorway"><img src={k1.src} alt="" /></div>
+          </div>
+        </div>
+
+        <!-- 2. Hyacinth -->
+        <div class="scene" id="sc-hy">
+          <div class="pan"><img class="bg" {...k3} alt="A river under silver sky, rafts of water hyacinth, a kingfisher on a mangrove root" /></div>
+          <img class="kingfisher" src={`${A}/s01_bird_kingfisher-flying.webp`} alt="" />
+          <div class="clumps" id="clumps">
+            <div class="clump clump--a" data-speed="1.0"><div class="push"><img src={`${A}/s01_river_hyacinth-clump_04.webp`} alt="" /></div></div>
+            <div class="clump clump--b" data-speed="1.5"><div class="push"><img src={`${A}/s01_river_hyacinth-clump_01.webp`} alt="" /></div></div>
+            <div class="clump clump--c" data-speed="0.8"><div class="push"><img src={`${A}/s01_river_hyacinth-clump_03.webp`} alt="" /></div></div>
+            <div class="clump clump--d" data-speed="1.9"><div class="push"><img src={`${A}/s01_river_hyacinth-clump_02.webp`} alt="" /></div></div>
+            <div class="clump clump--e" data-speed="1.25"><div class="push"><img src={`${A}/s01_river_hyacinth-clump_04.webp`} alt="" /></div></div>
+            <div class="clump clump--f" data-speed="1.7"><div class="push"><img src={`${A}/s01_river_hyacinth-clump_01.webp`} alt="" /></div></div>
+            <div class="clump clump--g" data-speed="1.1"><div class="push"><img src={`${A}/s01_river_hyacinth-clump_03.webp`} alt="" /></div></div>
+          </div>
+        </div>
+
+        <!-- 3. Leaning trees -->
+        <div class="scene wipe" id="sc-trees">
+          <div class="pan"><img class="bg" {...k4} alt="Palms and old trees leaning low over still water, a lawn running to the edge" /></div>
+          <img class="canoe" src={`${A}/s01_river_canoe.webp`} alt="" />
+        </div>
+
+        <!-- 4. The port -->
+        <div class="scene wipe" id="sc-port">
+          <div class="pan"><img class="bg" {...k5} alt="Container cranes standing over two cargo ships, the water metro small beneath them" /></div>
+          <img class="kite" src={`${A}/s01_bird_kite-flying_01.webp`} alt="" />
+          <img class="tug" src={`${A}/s01_port_tugboat.webp`} alt="" />
+          <div class="ship" id="ship">
+            <div class="ship__deck">
+              {containers.map(([r, c, n]) => (
+                <button class="ctr" type="button" style={`--r:${r};--c:${c}`} aria-label="Shipping container">
+                  <img class="ctr__box" src={`${A}/s01_port_container_0${n}.webp`} alt="" />
+                  <img class="ctr__candy" src={`${A}/s01_port_candy_0${n}.webp`} alt="" />
+                </button>
+              ))}
+            </div>
+            <img class="ship__hull" src={`${A}/s01_port_cargo-ship-hull.webp`} alt="" />
+          </div>
+        </div>
+
+        <!-- 5a. The nets, close -->
+        <div class="scene wipe" id="sc-nets">
+          <div class="pan pan--zoom">
+            <img class="bg" {...k5} alt="" />
+          </div>
+          <img class="kite kite--2" src={`${A}/s01_bird_kite-flying_02.webp`} alt="" />
+          <div class="rig" id="rig" role="img" aria-label="A Chinese fishing net dipping into the water">
+            <div class="rig__arm" id="rig-arm">
+              <img class="rig__mesh" src={`${A}/s01_net_mesh.webp`} alt="" />
+              <img class="rig__frame" src={`${A}/s01_net_beam-and-frame.webp`} alt="" />
+            </div>
+            <img class="rig__platform" src={`${A}/s01_net_platform.webp`} alt="" />
+            <img class="rig__man" src={`${A}/s01_net_fisherman_02.webp`} alt="" />
+          </div>
+          <div class="water-front"></div>
+        </div>
+
+        <!-- 5b. Arrived -->
+        <div class="scene wipe" id="sc-arrive">
+          <div class="pan"><img class="bg" {...k6} alt="The Chinese fishing nets of Fort Kochi in clear afternoon light, the port far behind" /></div>
+        </div>
+
+        <canvas class="ripples" id="ripples" aria-hidden="true"></canvas>
+        <div class="grain" aria-hidden="true"></div>
+
+        <!-- Captions -->
+        <div class="caps">
+          <div class="cap cap--title" data-in="0" data-out="5.6">
+            <p class="cap__label">01 · The Trail</p>
+            <h2 class="cap__title">Arriving <em>by water</em></h2>
+            <p class="cap__line">A ride that sails you far from the city, past rafts of hyacinth and trees lining the shore, watching the scale and action of the port, close enough to feel it, far enough to be a spectator.</p>
+          </div>
+          <div class="cap" data-in="6.2" data-out="11.6">
+            <p class="cap__line">It starts with landing in Kochi. Shops on heavy discounts, restaurants flaunting Onam sadya on their menus, and the streets fill with mundu-clad men and jasmine-haired women in white sarees.</p>
+          </div>
+          <div class="cap cap--light" data-in="18" data-out="23">
+            <p class="cap__line">But the whole buzz of the city falls away the moment the water metro’s doors slide shut.</p>
+          </div>
+          <div class="cap" data-in="28" data-out="35.5">
+            <p class="cap__line">The boat parts rafts of hyacinth, nodding their pale lilac flowers as it moves ahead.</p>
+          </div>
+          <div class="cap cap--hint" data-in="36.5" data-out="42.5">
+            <p class="cap__hint"><span class="hint-fine">Brush the hyacinth aside</span><span class="hint-coarse">Touch the hyacinth</span></p>
+          </div>
+          <div class="cap" data-in="47.5" data-out="59">
+            <p class="cap__line">Old trees along the banks lean so low that they touch their own reflections, and five-star properties run their lawns straight down to the water’s edge.</p>
+          </div>
+          <div class="cap" data-in="63" data-out="69.5">
+            <p class="cap__line">But, with a turn the scene changes and the port comes on display.</p>
+          </div>
+          <div class="cap" data-in="70.5" data-out="78">
+            <p class="cap__line">Cranes stand over anchored cargo ships, their scale so massive that lorry-sized containers look no bigger than a piece of candy.</p>
+            <p class="cap__hint">Touch a container</p>
+          </div>
+          <div class="cap cap--narrow" data-in="82.5" data-out="92">
+            <p class="cap__line">And then the iconic Chinese nets appear, hanging on the shore,</p>
+          </div>
+          <div class="cap cap--final" data-in="95.5" data-out="101">
+            <p class="cap__line">signalling you have arrived.</p>
+          </div>
+        </div>
+
+        <!-- Progress: the boat sails from one end to the other -->
+        <div class="voyage" aria-hidden="true">
+          <div class="voyage__line"></div>
+          {stops.map((s) => (
+            <span class="voyage__stop" style={`left:${s.t}%`}><i></i><b>{s.label}</b></span>
+          ))}
+          <img class="voyage__boat" id="voyage-boat" src={`${A}/s01_boat_water-metro-side.webp`} alt="" />
+        </div>
+
+        <div class="kasavu" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ============ Next ============ -->
+    <section class="onam-next">
+      <p class="onam-label">02 · Next on the trail</p>
+      <h2 class="onam-next__title">Fort Kochi</h2>
+      <p class="onam-next__line">A town that wears its history on its walls, weaving graffiti-adorned lanes, quiet churches, leaning tombs, and an empty grave of Vasco da Gama.</p>
+      <p class="onam-hint">This fold is being painted</p>
+    </section>
+  </main>
+
+  <script>
+    import "../../scripts/onam-fold1.ts";
+  </script>
+</BaseLayout>
