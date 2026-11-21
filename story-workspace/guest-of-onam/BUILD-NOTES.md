@@ -120,3 +120,17 @@ Lessons worth keeping
 - Dev handle: `__fold.go(T)` jumps the timeline; `__fold.renderer.info` gives draw calls.
 
 Still rough: tree canopies are rounded masses rather than leafy silhouettes; the crowd is small drawn figures; sound is synthesised apart from the boat rumble; not yet run on a real phone.
+
+## Read-first layout: options 1 and 2 (2026-11-21)
+Text scrolls in the left column; the picture on the right stays pinned and changes as each paragraph crosses the reading line (on phones the picture pins on top and the text scrolls below). The paragraph being read is full ink; the others rest lighter. A gold voyage line under the picture tracks the trip.
+
+| Page | What's on the right |
+|---|---|
+| `/stories/guest-of-onam/option-1/` | The existing gouache paintings, choreographed per paragraph: pans, clouds and garland at the jetty, the doors closing, hyacinth you can brush aside, a canoe, a kite and tug, a ship whose containers turn to candy, the net dipping |
+| `/stories/guest-of-onam/option-2/` | One gouache diorama per stop. Each rises into place as its paragraph arrives; boats sail along the water edge, birds cross, rafts drift, cloud shadows pass, ripples answer the pointer, touching the ship pops out candy. The last beat lays all six stops out as one trail with the boat sailing through |
+
+Files: `src/styles/onam-read.css` (layout), `src/scripts/onam-read-text.ts` (the words and diorama list), `src/scripts/onam-read-core.ts` (scroll engine: reading line, scene switching, voyage, sound), `src/scripts/onam-read-paint.ts` (option 1), `src/scripts/onam-read-diorama.ts` (option 2).
+
+**Option 2's diorama art is not made yet.** Run `agent-prompts/08-dioramas.md` in AI Studio, save the six PNGs to `ready assets/dioramas/`, then run `node scripts/onam-dioramas.mjs`. The page picks them up automatically; until then each stop shows a placeholder block at the exact angle and size the prompt asks for. The motion paths assume the water runs along each block's front-left edge, as the prompt specifies; once real art is in, the positions in `LIFE` (in `onam-read-diorama.ts`) and `SHIP` may need small nudges.
+
+Dev handle on both pages: `__read.go(n, part)` jumps to paragraph n (0-based).
