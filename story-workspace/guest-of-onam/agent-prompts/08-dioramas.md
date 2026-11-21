@@ -1,5 +1,7 @@
 # AI Studio: six gouache dioramas for Fold 1 (option 2)
 
+> **On hold (2026-11-21): do not run.** Option 2 is moving to a single diorama that stays while elements come and go. This prompt will be rewritten for that.
+
 Part 1 is for you (setup). **Part 2 is what you paste into AI Studio.**
 
 These are the pictures for option 2 of the read-first layout (`/stories/guest-of-onam/option-2/`): one miniature diorama per beat, sitting on the right while the text is read on the left. The page is already built and shows a placeholder block for each one until its image arrives.

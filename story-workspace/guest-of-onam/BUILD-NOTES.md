@@ -134,3 +134,14 @@ Files: `src/styles/onam-read.css` (layout), `src/scripts/onam-read-text.ts` (the
 **Option 2's diorama art is not made yet.** Run `agent-prompts/08-dioramas.md` in AI Studio, save the six PNGs to `ready assets/dioramas/`, then run `node scripts/onam-dioramas.mjs`. The page picks them up automatically; until then each stop shows a placeholder block at the exact angle and size the prompt asks for. The motion paths assume the water runs along each block's front-left edge, as the prompt specifies; once real art is in, the positions in `LIFE` (in `onam-read-diorama.ts`) and `SHIP` may need small nudges.
 
 Dev handle on both pages: `__read.go(n, part)` jumps to paragraph n (0-based).
+
+### Option 1, revision 2 (2026-11-21, after review)
+- **The whole fold pins.** One timeline (0–100) is scrubbed by scroll. On the left the passage builds up sentence by sentence (each word fades and sharpens in) and stays; the sentence being read is full ink, earlier ones a shade softer. The last sentence lands at 87; 87–100 is a hold so the whole passage can be read before the page moves on. Sentences run as continuous prose in five paragraphs; the type scales with screen height so the full passage fits on a laptop. On phones, the picture pins on top and the text slides up as it grows.
+- **No frame:** the picture's edges dissolve into the page.
+- **Removed:** the clouds, the port kite, the candy on the containers, the "touch a container" hint, the composite rig of the net dip (it read as pieces floating). The nets beat is now the nets painting itself: the view leans in towards the nets as a kite crosses, then steps back into warm light for "you have arrived".
+- **Birds flap:** the kingfisher and kite are each cut into body and wing layers (CSS clip-paths in `onam-read.css`, `.bird--kf`, `.bird--kite`) and the wings beat.
+- **Canoe in the water:** its keel is hidden below the waterline, a faint reflection sits under it, and it leaves a wake from stern and bow while it moves.
+- **Containers sit on the deck** (the hull's deck line measured at 40.6% up the image) in tight stacks.
+- Kept: the voyage line under the picture with the water metro moving left to right.
+
+Option 2 is paused until option 1 is locked. Its next concept (from the same review): one diorama that stays, with elements arriving and leaving as the text builds up, instead of a new diorama per paragraph. **So the six-diorama prompt (08) should not be run yet**; it will be rewritten for a single diorama.

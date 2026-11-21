@@ -1,6 +1,7 @@
 ---
 // Option 1 — read-first layout with the painted gouache scenes.
-// Text scrolls on the left; the painting on the right changes with each paragraph.
+// The fold pins: the text builds up on the left as you scroll and stays; the painting on the right
+// plays each beat. When the last sentence is in, the picture holds so the whole passage can be read.
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import "../../../styles/onam.css";
 import "../../../styles/onam-read.css";
@@ -13,15 +14,16 @@ const key = (n: string) => ({
   sizes: "(max-width: 820px) 190vw, 90vw",
 });
 const k1 = key("01-city"), k2 = key("02-doors"), k3 = key("03-hyacinth"), k4 = key("04-trees"), k5 = key("05-port"), k6 = key("06-nets");
-// containers on the cargo ship's deck: [row, column, colour 1-5]
+// containers stacked on the ship's deck: [row, column, colour 1-5]
 const containers = [
   [0, 0, 1], [0, 1, 3], [0, 2, 2], [0, 3, 5], [0, 4, 4], [0, 5, 1], [0, 6, 2],
   [1, 0, 4], [1, 1, 2], [1, 2, 5], [1, 3, 1], [1, 4, 3], [1, 5, 4],
   [2, 1, 1], [2, 2, 3], [2, 3, 2], [2, 4, 5],
 ];
-const clumps = [
-  ["a", 4, 1.0], ["b", 1, 1.5], ["c", 3, 0.8], ["d", 2, 1.9], ["e", 4, 1.25], ["f", 1, 1.7], ["g", 3, 1.1],
-] as const;
+const clumps = [["a", 4, 1.0], ["b", 1, 1.5], ["c", 3, 0.8], ["d", 2, 1.9], ["e", 4, 1.25], ["f", 1, 1.7], ["g", 3, 1.1]] as const;
+// the sentences run as continuous prose, gathered into paragraphs
+const PARAS = [[0], [1, 2], [3, 4], [5, 6], [7, 8]];
+const words = (s: string) => s.split(" ");
 ---
 <BaseLayout title="The Guest of Onam — Shunnoh" description="A trail through Kerala at Onam." noindex={true}>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Malayalam:wght@400&display=swap" />
@@ -52,52 +54,49 @@ const clumps = [
       </div>
     </section>
 
-    <section class="rd" id="fold1" aria-label="Arriving by water">
-      <!-- the picture comes first so that on phones it can pin above the text -->
-      <div class="rd-visual">
-        <div class="rd-sticky">
-          <div class="rd-panel" id="panel">
+    <section class="rx" id="fold1" aria-label="Arriving by water">
+      <div class="rx-pin">
+        <div class="rx-visual">
+          <div class="rx-panel" id="panel">
 
             <div class="rp-scene" data-scene="city">
-              <div class="rp-pan"><img class="rp-bg" {...k1} alt="" fetchpriority="high" /></div>
-              <img class="rp-cloud rp-cloud--1" src={`${A}/s01_cloud_fair_01.webp`} alt="" />
-              <img class="rp-cloud rp-cloud--2" src={`${A}/s01_cloud_fair_03.webp`} alt="" />
+              <div class="rp-pan"><img class="rp-bg" {...k1} alt="Kochi's jetty at Onam, hung with marigolds, crowded with people in white and gold" fetchpriority="high" /></div>
               <img class="rp-garland" src={`${A}/s01_city_marigold-garland.webp`} alt="" />
             </div>
 
             <div class="rp-scene" data-scene="cabin">
               <div class="rp-pan" id="cabin-box">
-                <img class="rp-bg" {...k2} alt="" />
+                <img class="rp-bg" {...k2} alt="Inside the water metro, the doors closing on the festival outside" />
                 <div class="rp-doorway" id="doorway"><img src={k1.src} alt="" /></div>
               </div>
             </div>
 
             <div class="rp-scene" data-scene="hyacinth">
-              <div class="rp-pan"><img class="rp-bg" {...k3} alt="" /></div>
-              <img class="rp-kingfisher" src={`${A}/s01_bird_kingfisher-flying.webp`} alt="" />
+              <div class="rp-pan"><img class="rp-bg" {...k3} alt="A river under silver sky, rafts of water hyacinth, a kingfisher on a mangrove root" /></div>
+              <div class="rp-kf" id="kingfisher"><div class="bird bird--kf"><img class="bird__body" src={`${A}/s01_bird_kingfisher-flying.webp`} alt="" /><img class="bird__wing" src={`${A}/s01_bird_kingfisher-flying.webp`} alt="" /></div></div>
               <div class="rp-clumps">
                 {clumps.map(([c, n, k]) => (
                   <div class={`rp-clump rp-clump--${c}`} data-speed={k}><div class="rp-push"><img src={`${A}/s01_river_hyacinth-clump_0${n}.webp`} alt="" /></div></div>
                 ))}
               </div>
+              <p class="rx-hint" id="hint-hy"><span class="hint-fine">Brush the hyacinth aside</span><span class="hint-coarse">Touch the hyacinth</span></p>
             </div>
 
             <div class="rp-scene" data-scene="banks">
-              <div class="rp-pan"><img class="rp-bg" {...k4} alt="" /></div>
-              <img class="rp-canoe" src={`${A}/s01_river_canoe.webp`} alt="" />
+              <div class="rp-pan"><img class="rp-bg" {...k4} alt="Palms and old trees leaning low over still water, a lawn running to the edge" /></div>
+              <div class="rp-canoe" id="canoe">
+                <img class="rp-canoe__hull" src={`${A}/s01_river_canoe.webp`} alt="" />
+                <img class="rp-canoe__refl" src={`${A}/s01_river_canoe.webp`} alt="" />
+              </div>
             </div>
 
             <div class="rp-scene" data-scene="port">
-              <div class="rp-pan"><img class="rp-bg" {...k5} alt="" /></div>
-              <img class="rp-kite" src={`${A}/s01_bird_kite-flying_01.webp`} alt="" />
+              <div class="rp-pan"><img class="rp-bg" {...k5} alt="Container cranes standing over cargo ships, the water metro small beneath them" /></div>
               <img class="rp-tug" src={`${A}/s01_port_tugboat.webp`} alt="" />
               <div class="rp-ship" id="ship">
                 <div class="rp-deck">
                   {containers.map(([r, c, n]) => (
-                    <button class="ctr" type="button" style={`--r:${r};--c:${c}`} aria-label="Shipping container">
-                      <img class="ctr__box" src={`${A}/s01_port_container_0${n}.webp`} alt="" />
-                      <img class="ctr__candy" src={`${A}/s01_port_candy_0${n}.webp`} alt="" />
-                    </button>
+                    <img class="rp-ctr" style={`--r:${r};--c:${c}`} src={`${A}/s01_port_container_0${n}.webp`} alt="" />
                   ))}
                 </div>
                 <img class="rp-hull" src={`${A}/s01_port_cargo-ship-hull.webp`} alt="" />
@@ -105,44 +104,38 @@ const clumps = [
             </div>
 
             <div class="rp-scene" data-scene="nets">
-              <div class="rp-pan rp-pan--soft"><img class="rp-bg" {...k5} alt="" /></div>
-              <img class="rp-kite rp-kite--2" src={`${A}/s01_bird_kite-flying_02.webp`} alt="" />
-              <div class="rp-rig" id="rig">
-                <div class="rp-arm" id="rig-arm">
-                  <img class="rp-mesh" src={`${A}/s01_net_mesh.webp`} alt="" />
-                  <img class="rp-frame-img" src={`${A}/s01_net_beam-and-frame.webp`} alt="" />
-                </div>
-                <img class="rp-platform" src={`${A}/s01_net_platform.webp`} alt="" />
-                <img class="rp-man" src={`${A}/s01_net_fisherman_02.webp`} alt="" />
-              </div>
-              <div class="rp-water-front"></div>
+              <div class="rp-pan rp-pan--nets" id="nets-pan"><img class="rp-bg" {...k6} alt="The Chinese fishing nets of Fort Kochi in clear afternoon light, the port far behind" /></div>
+              <div class="rp-warm" id="warm"></div>
+              <div class="rp-kite" id="kite"><div class="bird bird--kite"><img class="bird__body" src={`${A}/s01_bird_kite-flying_02.webp`} alt="" /><img class="bird__far" src={`${A}/s01_bird_kite-flying_02.webp`} alt="" /><img class="bird__near" src={`${A}/s01_bird_kite-flying_02.webp`} alt="" /></div></div>
             </div>
 
-            <div class="rp-scene" data-scene="arrive">
-              <div class="rp-pan"><img class="rp-bg" {...k6} alt="" /></div>
-            </div>
-
-            <canvas class="rp-ripples" id="ripples"></canvas>
-            <div class="rp-grain"></div>
-            <div class="rd-frame"></div>
+            <canvas class="rp-ripples" id="ripples" aria-hidden="true"></canvas>
+            <div class="rp-grain" aria-hidden="true"></div>
           </div>
-          <div class="rd-voyage">
+          <div class="rd-voyage" aria-hidden="true">
             <div class="rd-voyage__line" id="voyage-line"></div>
-            {STOPS.map((s) => <span class="rd-voyage__stop" data-t={s.t} title={s.label}></span>)}
+            {STOPS.map((s) => <span class="rd-voyage__stop" data-stop={s.label} title={s.label}></span>)}
             <img class="rd-voyage__boat" id="voyage-boat" src={`${A}/s01_boat_water-metro-side.webp`} alt="" />
           </div>
         </div>
-      </div>
 
-      <div class="rd-text">
-        {STEPS.map((s, i) => (
-          <article class:list={["rd-step", { "rd-step--first": i === 0, "rd-step--last": i === STEPS.length - 1 }]} data-scene={s.scene} data-t={s.t}>
-            {s.num && <p class="rd-num">{s.num}</p>}
-            {s.title && <h2 class="rd-title" set:html={s.title} />}
-            <p class:list={["rd-p", { "rd-p--big": s.big }]}>{s.text}</p>
-            {s.hint && <p class="rd-hint"><span class="hint-fine">{s.hint[0]}</span><span class="hint-coarse">{s.hint[1]}</span></p>}
-          </article>
-        ))}
+        <div class="rx-text">
+          <div class="rx-flow" id="flow">
+            <p class="rx-num">{STEPS[0].num}</p>
+            <h2 class="rx-title" set:html={STEPS[0].title} />
+            {PARAS.map((group, gi) => (
+              <p class:list={["rx-para", { "rx-para--lead": gi === 0 }]}>
+                {group.map((i, k) => (
+                  <>
+                    <span class:list={["rx-s", { "rx-s--end": i === STEPS.length - 1 }]} data-step={i}>
+                      {words(STEPS[i].text).map((w, j, all) => <><span class="rx-w">{w}</span>{j < all.length - 1 ? " " : ""}</>)}
+                    </span>{k < group.length - 1 ? " " : ""}
+                  </>
+                ))}
+              </p>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
 
@@ -156,20 +149,14 @@ const clumps = [
 
   <style is:global>
     /* ---------- painted scenes inside the panel (sizes in panel units: cqw / cqh) ---------- */
-    .rp-scene { position: absolute; inset: 0; overflow: hidden; visibility: hidden; opacity: 0; --w: 1;
+    .rp-scene { position: absolute; inset: 0; overflow: hidden; visibility: hidden; --w: 1;
       -webkit-mask-image: linear-gradient(to left, #000 calc(var(--w) * 130% - 30%), transparent calc(var(--w) * 130%));
               mask-image: linear-gradient(to left, #000 calc(var(--w) * 130% - 30%), transparent calc(var(--w) * 130%)); }
-    .rp-scene.is-settled { -webkit-mask-image: none; mask-image: none; }
-    /* the painting: a 16:9 box a little larger than the panel, so it can pan */
+    .rp-scene.is-full { -webkit-mask-image: none; mask-image: none; }
     .rp-pan { --pw: max(118cqw, 100cqh * 1.84); position: absolute; width: var(--pw); aspect-ratio: 16 / 9;
       left: calc(50% - var(--pw) / 2); top: calc(50% - var(--pw) * 9 / 32); will-change: transform; }
     .rp-bg { width: 100%; height: 100%; object-fit: cover; }
-    .rp-pan--soft .rp-bg { transform: scale(1.3); transform-origin: 0% 62%; filter: blur(2.2px) saturate(0.85); }
-    .rp-pan--soft::after { content: ""; position: absolute; inset: -20%; background: rgba(240, 232, 214, 0.3); }
-
-    .rp-cloud { position: absolute; left: 0; height: auto; opacity: 0.85; will-change: transform; }
-    .rp-cloud--1 { top: 2cqh; width: 46cqw; } .rp-cloud--2 { top: 11cqh; width: 30cqw; opacity: 0.7; }
-    .rp-garland { position: absolute; top: -9cqh; left: 50%; width: 86cqw; opacity: 0.96; translate: -50% 0; transform-origin: 50% 0; animation: rp-sway 6s ease-in-out infinite alternate; }
+    .rp-garland { position: absolute; top: -9cqh; left: 50%; width: 86cqw; translate: -50% 0; transform-origin: 50% 0; animation: rp-sway 6s ease-in-out infinite alternate; }
     @keyframes rp-sway { from { rotate: -0.8deg; } to { rotate: 0.9deg; } }
 
     .rp-doorway { position: absolute; left: 55.2%; top: 31.5%; width: 24.6%; height: 66.5%; overflow: hidden; }
@@ -186,33 +173,34 @@ const clumps = [
     .rp-clump--f { --l: 168cqh; --b: -9cqh; --s: 36cqh; --d: 4.4s; }
     .rp-clump--g { --l: 142cqh; --b: 5cqh; --s: 30cqh; --d: 6.4s; }
     .rp-clump--a img, .rp-clump--b img, .rp-clump--e img, .rp-clump--f img { filter: saturate(0.82) contrast(0.94) blur(0.4px); }
-    .rp-kingfisher { position: absolute; left: 0; top: 40cqh; width: 13cqh; height: auto; transform: scaleX(-1); will-change: transform; }
+    /* the kingfisher flies right to left, wings beating */
+    .rp-kf { position: absolute; left: 0; top: 30cqh; width: 15cqh; aspect-ratio: 935 / 621; will-change: transform; }
+    .rp-kf .bird { scale: -1 1; }
 
-    .rp-canoe { position: absolute; left: 0; bottom: 27cqh; width: 36cqh; height: auto; filter: saturate(0.8); will-change: transform; }
+    /* the canoe sits in the water: its keel hidden below the waterline, a faint reflection beneath */
+    .rp-canoe { position: absolute; left: 0; top: 70cqh; width: 38cqh; aspect-ratio: 1400 / 300; will-change: transform; }
+    .rp-canoe img { position: absolute; left: 0; width: 100%; height: 100%; filter: saturate(0.8); }
+    .rp-canoe__hull { top: 0; animation: rp-rock 4.2s ease-in-out infinite alternate; -webkit-mask-image: linear-gradient(#000 60%, transparent 68%); mask-image: linear-gradient(#000 60%, transparent 68%); }
+    .rp-canoe__refl { top: 26%; transform: scaleY(-1); opacity: 0.32; filter: blur(1.2px) saturate(0.6) brightness(0.8); -webkit-mask-image: linear-gradient(transparent 40%, #000 62%, transparent 92%); mask-image: linear-gradient(transparent 40%, #000 62%, transparent 92%); }
+    @keyframes rp-rock { from { translate: 0 -1.5%; rotate: -0.6deg; } to { translate: 0 2%; rotate: 0.5deg; } }
 
-    .rp-kite { position: absolute; left: 0; top: 9cqh; width: 20cqh; height: auto; will-change: transform; }
-    .rp-kite--2 { top: 12cqh; width: 17cqh; }
     .rp-tug { position: absolute; left: 0; bottom: 27cqh; width: 15cqh; height: auto; will-change: transform; }
     .rp-ship { position: absolute; left: 0; bottom: 1cqh; width: min(118cqh, 104cqw); will-change: transform; }
     .rp-hull { position: relative; width: 100%; height: auto; pointer-events: none;
       -webkit-mask-image: linear-gradient(#000 80%, transparent 99%); mask-image: linear-gradient(#000 80%, transparent 99%); }
-    .rp-deck { position: absolute; inset: 0; }
+    .rp-deck { position: absolute; inset: 0; z-index: 1; }
+    /* stacks: each box rests on the one below, the bottom row on the deck (measured: the deck runs 40.6% up the hull image) */
+    .rp-ctr { position: absolute; width: 8.8%; height: 13.2%; object-fit: fill; left: calc(21% + var(--c) * 8.8%); bottom: calc(40.2% + var(--r) * 13.1%); }
 
-    .rp-rig { --k: 0.8; position: absolute; right: -18cqh; bottom: 3cqh; width: calc(126cqh * var(--k)); height: calc(72cqh * var(--k)); transform: scaleX(-1); }
-    .rp-platform { position: absolute; left: 0; bottom: 0; width: 58%; height: auto; }
-    .rp-arm { position: absolute; left: 47.6%; bottom: 26%; width: 78%; aspect-ratio: 2286 / 1160; transform-origin: 3% 93%; will-change: transform; }
-    .rp-frame-img { position: absolute; inset: 0; width: 100%; height: 100%; }
-    .rp-mesh { position: absolute; left: 37%; top: 45%; width: 65%; height: auto; opacity: 0.86; }
-    .rp-man { position: absolute; left: 31%; bottom: 29%; height: 21%; width: auto; }
-    .rp-water-front { position: absolute; left: 0; right: 0; bottom: 0; height: 14cqh; pointer-events: none;
-      background: linear-gradient(to bottom, rgba(74, 104, 112, 0) 0%, rgba(74, 104, 112, 0.78) 55%, rgba(58, 86, 94, 0.92) 100%); }
+    .rp-pan--nets { transform-origin: 72% 52%; }
+    .rp-warm { position: absolute; inset: 0; pointer-events: none; opacity: 0; mix-blend-mode: soft-light;
+      background: radial-gradient(ellipse 90% 70% at 40% 40%, rgba(255, 196, 120, 0.85), rgba(255, 170, 90, 0) 70%); }
+    .rp-kite { position: absolute; left: 0; top: 10cqh; width: 22cqh; aspect-ratio: 1022 / 458; will-change: transform; }
 
     .rp-ripples { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 20; pointer-events: none; }
     .rp-grain { position: absolute; inset: -50%; z-index: 21; pointer-events: none; opacity: 0.1; mix-blend-mode: multiply;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.2  0 0 0 0 0.18  0 0 0 0 0.15  0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-
-    @media (max-width: 820px) { .rp-rig { --k: 0.74; right: -26cqh; } }
-    @media (prefers-reduced-motion: reduce) { .rp-garland, .rp-clump img { animation: none; } }
+    @media (prefers-reduced-motion: reduce) { .rp-garland, .rp-clump img, .rp-canoe__hull { animation: none; } }
   </style>
 
   <script>

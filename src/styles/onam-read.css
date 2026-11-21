@@ -82,3 +82,86 @@
   .rd-step--last { min-height: 80svh; }
   .rd-title { font-size: clamp(2.2rem, 10vw, 3rem); }
 }
+
+/* ============================================================
+   Pinned, additive layout (option 1, 2026-11-21 revision)
+   The whole fold pins. On the left, the text builds up sentence by sentence as you scroll
+   and stays; on the right, the scene plays. When the last sentence is in, the picture
+   holds so the reader can finish before the page moves on.
+   ============================================================ */
+.rx { position: relative; height: 1000vh; }
+.rx-pin {
+  position: sticky; top: 0; height: 100vh; height: 100dvh; overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, 40fr) minmax(0, 60fr); grid-template-areas: "text visual";
+}
+.rx-text {
+  grid-area: text; position: relative; overflow: hidden; min-height: 0;
+  padding: clamp(82px, 12vh, 118px) clamp(22px, 2.8vw, 52px) clamp(36px, 6vh, 64px) clamp(28px, 6vw, 110px);
+  display: flex; flex-direction: column; justify-content: safe center;
+}
+.rx-flow { position: relative; max-width: 32rem; will-change: transform; }
+.rx-num { font-family: "DM Sans", sans-serif; font-size: 11px; letter-spacing: 2.4px; text-transform: uppercase; color: var(--terracotta); margin: 0 0 1.4vh; }
+.rx-title {
+  font-family: "Playfair Display", Georgia, serif; font-weight: 400; letter-spacing: -0.02em; line-height: 1.04;
+  font-size: clamp(2rem, 5.6vh, 3.5rem); margin: 0 0 2.6vh;
+}
+.rx-title em { font-style: italic; color: var(--terracotta); }
+.rx-para {
+  font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; color: var(--ink);
+  font-size: clamp(15px, 2.3vh, 20px); line-height: 1.56; margin: 0 0 1.5vh;
+}
+.rx-para--lead { color: #4a443c; }
+.rx-s { transition: color 700ms ease; }
+.rx-s.is-past { color: #5e574d; }
+.rx-s--end { font-style: italic; color: var(--terracotta); }
+.rx-s--end.is-past { color: var(--terracotta); }
+.rx-w { display: inline-block; will-change: opacity, transform, filter; }
+
+.rx-visual { grid-area: visual; position: relative; display: flex; flex-direction: column; min-height: 0; padding: clamp(70px, 10vh, 96px) clamp(20px, 3vw, 52px) clamp(24px, 4.5vh, 46px) 0; }
+/* the picture has no frame: its edges dissolve into the page */
+.rx-panel {
+  position: relative; flex: 1 1 auto; min-height: 0; container-type: size; overflow: hidden; isolation: isolate;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 8%, #000 90%, transparent 100%);
+  -webkit-mask-composite: source-in;
+          mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 8%, #000 90%, transparent 100%);
+          mask-composite: intersect;
+}
+.rx-hint {
+  position: absolute; left: 11%; bottom: 13%; z-index: 25; margin: 0; padding: 8px 14px 8px 12px; border-radius: 999px;
+  font-family: "DM Sans", sans-serif; font-size: 10.5px; letter-spacing: 2px; text-transform: uppercase; color: var(--ink);
+  background: rgba(245, 240, 232, 0.82); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); opacity: 0; visibility: hidden; pointer-events: none;
+}
+.rx-hint::before { content: ""; display: inline-block; width: 18px; height: 1px; background: var(--gold); vertical-align: middle; margin-right: 9px; }
+.rx-hint .hint-coarse { display: none; }
+@media (hover: none) { .rx-hint .hint-fine { display: none; } .rx-hint .hint-coarse { display: inline; } }
+
+/* phones: the picture on top, the text below it, both pinned; the text slides up as it grows */
+@media (max-width: 820px) {
+  .rx-pin { grid-template-columns: 1fr; grid-template-rows: 47svh 1fr; grid-template-areas: "visual" "text"; }
+  .rx-visual { padding: 0; }
+  .rx-panel {
+    -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 86%, transparent 100%); -webkit-mask-composite: source-over;
+            mask-image: linear-gradient(to bottom, #000 0, #000 86%, transparent 100%); mask-composite: add;
+  }
+  .rx-visual .rd-voyage { position: absolute; left: 22px; right: 22px; bottom: 4px; margin: 0; z-index: 31; height: 24px; }
+  .rx-visual .rd-voyage__boat { width: 34px; left: -17px; }
+  .rx-text { padding: 2.4svh 22px 3svh; justify-content: flex-start; -webkit-mask-image: linear-gradient(transparent 0, #000 2.6svh); mask-image: linear-gradient(transparent 0, #000 2.6svh); }
+  .rx-title { font-size: clamp(1.7rem, 7.5vw, 2.3rem); margin-bottom: 1.4svh; }
+  .rx-para { font-size: clamp(15px, 4.1vw, 17px); line-height: 1.5; margin-bottom: 1.2svh; }
+  .rx-hint { left: 50%; translate: -50% 0; bottom: 14%; white-space: nowrap; }
+}
+
+/* a bird whose wings are cut into their own layers so they can flap */
+.bird { position: absolute; inset: 0; }
+.bird img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bird--kf { aspect-ratio: 935 / 621; }
+.bird--kf .bird__body { clip-path: polygon(0% 45%, 10% 60%, 24% 66%, 34% 60%, 44% 50%, 52% 46%, 60% 39%, 65% 30%, 100% 30%, 100% 100%, 0% 100%); }
+.bird--kf .bird__wing { clip-path: polygon(0% 0%, 65% 0%, 65% 30%, 60% 39%, 52% 46%, 44% 50%, 34% 60%, 24% 66%, 10% 60%, 0% 45%); transform-origin: 44% 51%; animation: kf-flap 0.24s ease-in-out infinite alternate; }
+@keyframes kf-flap { from { transform: scaleY(1); } to { transform: scaleY(-0.45) skewX(-6deg); } }
+.bird--kite { aspect-ratio: 1022 / 458; }
+.bird--kite .bird__body { clip-path: polygon(0% 62%, 12% 70%, 30% 61%, 45% 60%, 47% 60%, 55% 70%, 62% 66%, 74% 55%, 88% 40%, 100% 32%, 100% 100%, 0% 100%); }
+.bird--kite .bird__near { clip-path: polygon(47% 60%, 52% 30%, 62% 15%, 80% 5%, 100% 0%, 100% 32%, 88% 40%, 74% 55%, 62% 66%, 55% 70%); transform-origin: 50% 63%; animation: kite-near 1.7s ease-in-out infinite alternate; }
+.bird--kite .bird__far { clip-path: polygon(0% 30%, 30% 33%, 42% 50%, 45% 60%, 30% 61%, 12% 70%, 0% 62%); transform-origin: 43% 60%; animation: kite-far 1.7s ease-in-out infinite alternate; }
+@keyframes kite-near { from { transform: rotate(-3deg) scaleY(1.02); } to { transform: rotate(13deg) scaleY(0.86); } }
+@keyframes kite-far { from { transform: rotate(3deg); } to { transform: rotate(-11deg) scaleY(0.9); } }
+@media (prefers-reduced-motion: reduce) { .bird img { animation: none !important; } }

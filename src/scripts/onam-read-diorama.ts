@@ -74,9 +74,8 @@ for (const [scene, list] of Object.entries(LIFE)) {
 }
 // the last beat: the trail of all six stops, the boat sailing through
 const route = $("#route") as unknown as SVGPathElement, trailBoat = $("#trail-boat");
-const minis = $$(".dz-mini");
 function revealTrail() {
-  gsap.fromTo(minis, { autoAlpha: 0, yPercent: 30, scale: 0.85 }, { autoAlpha: 1, yPercent: 0, scale: 1, duration: 0.9, stagger: 0.12, ease: "back.out(1.4)" });
+  gsap.fromTo($$(".dz-mini"), { autoAlpha: 0, yPercent: 30, scale: 0.85 }, { autoAlpha: 1, yPercent: 0, scale: 1, duration: 0.9, stagger: 0.12, ease: "back.out(1.4)" });
 }
 const len = route.getTotalLength();
 const boatAt = { k: 0 };
