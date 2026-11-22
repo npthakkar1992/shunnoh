@@ -89,7 +89,9 @@
    and stays; on the right, the scene plays. When the last sentence is in, the picture
    holds so the reader can finish before the page moves on.
    ============================================================ */
-.rx { position: relative; height: 1000vh; }
+.rx { position: relative; height: 940vh; }
+.rx-head { padding-bottom: clamp(40px, 8vh, 90px); }
+.rx-head .onam-next__line { max-width: 40rem; }
 .rx-pin {
   position: sticky; top: 0; height: 100vh; height: 100dvh; overflow: hidden;
   display: grid; grid-template-columns: minmax(0, 40fr) minmax(0, 60fr); grid-template-areas: "text visual";

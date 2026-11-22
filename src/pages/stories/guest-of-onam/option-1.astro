@@ -22,7 +22,7 @@ const containers = [
 ];
 const clumps = [["a", 4, 1.0], ["b", 1, 1.5], ["c", 3, 0.8], ["d", 2, 1.9], ["e", 4, 1.25], ["f", 1, 1.7], ["g", 3, 1.1]] as const;
 // the sentences run as continuous prose, gathered into paragraphs
-const PARAS = [[0], [1, 2], [3, 4], [5, 6], [7, 8]];
+const PARAS = [[1, 2], [3, 4], [5, 6], [7, 8]];      // sentence 0 is the section's sub-header, above
 const words = (s: string) => s.split(" ");
 ---
 <BaseLayout title="The Guest of Onam — Shunnoh" description="A trail through Kerala at Onam." noindex={true}>
@@ -53,6 +53,13 @@ const words = (s: string) => s.split(" ");
         </div>
       </div>
     </section>
+
+    <!-- the section's header: title and sub-header, then the pinned story begins -->
+    <header class="onam-next rx-head" id="fold1-head">
+      <p class="onam-label">{STEPS[0].num}</p>
+      <h2 class="onam-next__title" set:html={STEPS[0].title} />
+      <p class="onam-next__line">{STEPS[0].text}</p>
+    </header>
 
     <section class="rx" id="fold1" aria-label="Arriving by water">
       <div class="rx-pin">
@@ -121,10 +128,8 @@ const words = (s: string) => s.split(" ");
 
         <div class="rx-text">
           <div class="rx-flow" id="flow">
-            <p class="rx-num">{STEPS[0].num}</p>
-            <h2 class="rx-title" set:html={STEPS[0].title} />
-            {PARAS.map((group, gi) => (
-              <p class:list={["rx-para", { "rx-para--lead": gi === 0 }]}>
+            {PARAS.map((group) => (
+              <p class="rx-para">
                 {group.map((i, k) => (
                   <>
                     <span class:list={["rx-s", { "rx-s--end": i === STEPS.length - 1 }]} data-step={i}>

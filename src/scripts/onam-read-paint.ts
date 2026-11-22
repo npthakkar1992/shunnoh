@@ -1,6 +1,6 @@
 // Option 1 — "Arriving by water", read-first. The whole fold pins and one timeline (0–100) is scrubbed by
 // scroll: each sentence fades in word by word on the left and stays; the painting on the right plays that
-// beat. The last sentence lands at 87; the rest is a hold so the whole passage can be read before moving on.
+// beat. The last sentence lands at 86; the rest is a hold so the whole passage can be read before moving on.
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
@@ -22,10 +22,10 @@ const fold = $("#fold1"), panel = $("#panel"), flow = $("#flow"), textCol = $(".
 const PW = () => panel.clientWidth, PH = () => panel.clientHeight;
 
 // ---------- the timing: how much scroll each sentence gets ----------
-const WEIGHT = [9, 10, 11, 12, 10, 8, 10, 9, 8];          // city, city, doors, hyacinth, banks, turn, cranes, nets, arrived
+const WEIGHT = [0, 11, 12, 13, 11, 9, 11, 10, 9];         // (sub-header, shown above the fold), city, doors, hyacinth, banks, turn, cranes, nets, arrived
 const a: number[] = [], e: number[] = [];
 WEIGHT.reduce((t, w, i) => { a[i] = t; e[i] = t + w; return t + w; }, 0);
-const END = e[e.length - 1];                              // 87: the last sentence is in; the rest is the hold
+const END = e[e.length - 1];                              // 86: the last sentence is in; the rest is the hold
 
 const tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: fold, start: "top top", end: "bottom bottom", scrub: 0.7, invalidateOnRefresh: true } });
 
@@ -223,7 +223,7 @@ async function setSound(next?: boolean) {
   $(".onam-sound__label", soundBtn).textContent = on ? "Sound on" : "Sound off";
 }
 soundBtn.addEventListener("click", () => setSound());
-const enter = () => lenis.scrollTo(fold, { duration: 2.2 });
+const enter = () => lenis.scrollTo($("#fold1-head"), { duration: 2.2 });
 $("#enter-sound").addEventListener("click", () => { setSound(true); enter(); });
 $("#enter-quiet").addEventListener("click", enter);
 addEventListener("load", () => ScrollTrigger.refresh());
