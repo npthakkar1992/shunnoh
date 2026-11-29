@@ -1,0 +1,58 @@
+---
+// One section of "The Guest of Onam" in the read-first layout: a centred header (title and summary),
+// then a pinned stage where the story builds up on the left and the paintings play on the right.
+// Motion is added by src/scripts/onam-read-sections.ts from the same data.
+import type { Section } from "../scripts/onam-sections-data";
+interface Props { section: Section; last?: boolean }
+const { section: s, last = false } = Astro.props;
+const A = "/stories/guest-of-onam";
+const words = (t: string) => t.split(" ");
+// scroll length: each beat earns time by how much there is to read; the end holds so the passage can be finished
+const weights = s.beats.map((b) => Math.round((4 + words(b.text).length * 0.17) * 10) / 10);
+const total = weights.reduce((a, b) => a + b, 0);
+const heightVh = Math.round(total * 9.5 + 150);
+// paragraphs: a beat marked `para` starts a new one
+const paras: number[][] = [];
+s.beats.forEach((b, i) => { if (i === 0 || b.para) paras.push([i]); else paras[paras.length - 1].push(i); });
+const hint = s.beats.find((b) => b.hint);
+---
+<header class="onam-next rx-head" id={`${s.id}-head`}>
+  <p class="onam-label">{s.num}</p>
+  <h2 class="onam-next__title" set:html={s.title} />
+  <p class="onam-next__line">{s.summary}</p>
+</header>
+
+<section class:list={["rx", "rs", { "rs--last": last }]} id={s.id} data-sec={s.id} style={`height:${heightVh}vh`} aria-label={s.title.replace(/<[^>]+>/g, "")}>
+  <div class="rx-pin">
+    <div class="rx-visual">
+      <div class="rx-panel rs-panel">
+        {Object.entries(s.scenes).map(([key, sc], i) => (
+          <div class="rp-scene" data-scene={key}>
+            <div class="rp-pan">
+              <img class="rp-bg" src={`${A}/${s.id}/${sc.img}.webp`} srcset={`${A}/${s.id}/${sc.img}-sm.webp 900w, ${A}/${s.id}/${sc.img}.webp 1376w`}
+                sizes="(max-width: 820px) 190vw, 70vw" alt={sc.alt} loading={i < 2 ? "eager" : "lazy"} decoding="async" />
+            </div>
+          </div>
+        ))}
+        <canvas class="rp-ripples" aria-hidden="true"></canvas>
+        <div class="rp-grain" aria-hidden="true"></div>
+        {hint && <p class="rx-hint" data-hint-step={s.beats.indexOf(hint)}>{hint.hint}</p>}
+      </div>
+    </div>
+    <div class="rx-text">
+      <div class="rx-flow">
+        {paras.map((group) => (
+          <p class="rx-para">
+            {group.map((i, k) => (
+              <>
+                <span class="rx-s" data-step={i} data-w={weights[i]} data-scene={s.beats[i].scene}>
+                  {words(s.beats[i].text).map((w, j, all) => <><span class="rx-w">{w}</span>{j < all.length - 1 ? " " : ""}</>)}
+                </span>{k < group.length - 1 ? " " : ""}
+              </>
+            ))}
+          </p>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

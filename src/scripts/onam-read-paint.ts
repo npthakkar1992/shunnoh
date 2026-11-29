@@ -15,6 +15,7 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const lenis = new Lenis({ lerp: reduce ? 1 : 0.1 });
 lenis.on("scroll", ScrollTrigger.update);
+(window as any).__lenis = lenis;   // shared with the section rail and the back-to-top button
 gsap.ticker.add((t) => lenis.raf(t * 1000));
 gsap.ticker.lagSmoothing(0);
 
@@ -22,7 +23,7 @@ const fold = $("#fold1"), panel = $("#panel"), flow = $("#flow"), textCol = $(".
 const PW = () => panel.clientWidth, PH = () => panel.clientHeight;
 
 // ---------- the timing: how much scroll each sentence gets ----------
-const WEIGHT = [0, 11, 12, 13, 11, 9, 11, 10, 9];         // (sub-header, shown above the fold), city, doors, hyacinth, banks, turn, cranes, nets, arrived
+const WEIGHT = [0, 6, 10, 14, 12, 10, 8, 9, 9, 8];        // (sub-header, above the fold), landing, the streets, jetty + doors, hyacinth, banks, turn, cranes, nets, arrived
 const a: number[] = [], e: number[] = [];
 WEIGHT.reduce((t, w, i) => { a[i] = t; e[i] = t + w; return t + w; }, 0);
 const END = e[e.length - 1];                              // 86: the last sentence is in; the rest is the hold
@@ -47,13 +48,25 @@ const pan = (el: HTMLElement, from: number, to: number, t0: number, t1: number) 
 const wipe = (n: string, t: number) => tl.fromTo(scene(n), { "--w": 0 }, { "--w": 1, duration: 3 }, t - 0.5);
 // [scene, visible from, visible to, full (no wipe mask) from]
 const RANGE: [string, number, number, number][] = [
-  ["city", 0, e[1] + 3, 0], ["cabin", a[2] - 0.5, e[2] + 3, a[2] + 2.5], ["hyacinth", a[3] - 0.5, e[3] + 3, a[3] + 2.5],
-  ["banks", a[4] - 0.5, e[4] + 3, a[4] + 2.5], ["port", a[5] - 0.5, e[6] + 3, a[5] + 2.5], ["nets", a[7] - 0.5, 101, a[7] + 2.5],
+  ["landing", 0, e[1] + 3, 0], ["street", a[2] - 0.5, e[2] + 3, a[2] + 2.5],
+  ["city", a[3] - 0.5, a[3] + 8, a[3] + 2.5], ["cabin", a[3] + 3.5, e[3] + 3, a[3] + 6.5], ["hyacinth", a[4] - 0.5, e[4] + 3, a[4] + 2.5],
+  ["banks", a[5] - 0.5, e[5] + 3, a[5] + 2.5], ["port", a[6] - 0.5, e[7] + 3, a[6] + 2.5], ["nets", a[8] - 0.5, 101, a[8] + 2.5],
 ];
 
 // Kochi (sentences 0–1): drift along the jetty under the garland
-pan(panOf("city"), 0.9, -0.7, 0, e[1] + 3);
-tl.fromTo(panOf("city"), { scale: 1.07 }, { scale: 1, duration: e[1] }, 0);
+// Landing in Kochi: the view from the window seat, leaning closer as the plane comes down
+const winCover = () => { const pw = Math.min(PW(), PH() * 16 / 9); return Math.max(PW() / pw, PH() / (pw * 9 / 16)); };
+tl.fromTo(panOf("landing"), { scale: () => Math.sqrt(winCover()) }, { scale: () => winCover() * 1.3, duration: e[1] + 3, ease: "power1.inOut" }, 0);
+
+// The city in Onam: the streets, the shops, the sadya board
+wipe("street", a[2]);
+pan(panOf("street"), 0.9, -0.6, a[2], e[2] + 3);
+tl.fromTo(panOf("street"), { scale: 1.07 }, { scale: 1, duration: WEIGHT[2] + 3 }, a[2]);
+
+// The jetty: down to the water, where the metro waits
+wipe("city", a[3]);
+pan(panOf("city"), 0.9, -0.5, a[3], a[3] + 8);
+tl.fromTo(panOf("city"), { scale: 1.07 }, { scale: 1, duration: 8 }, a[3]);
 
 // The water metro (2): step back from the doorway, then the doors slide shut on the festival
 const cabin = $("#cabin-box"), doorway = $("#doorway"), door = { d: 0 };
@@ -63,47 +76,47 @@ function setDoor() {
   doorway.style.clipPath = `polygon(${l}% ${top(l)}%, ${r}% ${top(r)}%, ${r}% 100%, ${l}% 100%)`;
 }
 setDoor();
-wipe("cabin", a[2]);
-tl.fromTo(cabin, { scale: 3.1, xPercent: -54, yPercent: -46 }, { scale: 1, xPercent: 0, yPercent: 0, duration: 5.5, ease: "power2.inOut" }, a[2]);
-tl.fromTo(door, { d: 0 }, { d: 1, duration: 4, ease: "power1.inOut", onUpdate: setDoor }, a[2] + 5.8);
+wipe("cabin", a[3] + 4);
+tl.fromTo(cabin, { scale: 3.1, xPercent: -54, yPercent: -46 }, { scale: 1, xPercent: 0, yPercent: 0, duration: 5, ease: "power2.inOut" }, a[3] + 4);
+tl.fromTo(door, { d: 0 }, { d: 1, duration: 3.6, ease: "power1.inOut", onUpdate: setDoor }, a[3] + 9.4);
 
 // Hyacinth (3): rafts float past; a kingfisher beats across
-wipe("hyacinth", a[3]);
-pan(panOf("hyacinth"), 1, -1, a[3], e[3] + 3);
-tl.fromTo(panOf("hyacinth"), { scale: 1.12 }, { scale: 1, duration: 4, ease: "power2.out" }, a[3]);
+wipe("hyacinth", a[4]);
+pan(panOf("hyacinth"), 1, -1, a[4], e[4] + 3);
+tl.fromTo(panOf("hyacinth"), { scale: 1.12 }, { scale: 1, duration: 4, ease: "power2.out" }, a[4]);
 $$(".rp-clump").forEach((el) => {
   const k = parseFloat(el.dataset.speed || "1");
-  tl.fromTo(el, { x: () => 0.3 * k * PW() }, { x: () => -0.7 * k * PW(), duration: e[3] + 3 - a[3] }, a[3]);
+  tl.fromTo(el, { x: () => 0.3 * k * PW() }, { x: () => -0.7 * k * PW(), duration: e[4] + 3 - a[4] }, a[4]);
 });
-tl.fromTo("#kingfisher", { x: () => 1.05 * PW(), y: 0 }, { x: () => -0.25 * PH(), y: () => -0.12 * PH(), duration: 4.5, ease: "power1.in" }, a[3] + 4);
-tl.fromTo("#hint-hy", { autoAlpha: 0 }, { autoAlpha: 1, duration: 1 }, a[3] + 3).to("#hint-hy", { autoAlpha: 0, duration: 1 }, e[3] - 1);
+tl.fromTo("#kingfisher", { x: () => 1.05 * PW(), y: 0 }, { x: () => -0.25 * PH(), y: () => -0.12 * PH(), duration: 4.5, ease: "power1.in" }, a[4] + 4);
+tl.fromTo("#hint-hy", { autoAlpha: 0 }, { autoAlpha: 1, duration: 1 }, a[4] + 3).to("#hint-hy", { autoAlpha: 0, duration: 1 }, e[4] - 1);
 
 // The banks (4): a canoe slides along the water, leaving a wake
-wipe("banks", a[4]);
-pan(panOf("banks"), 1, -0.7, a[4], e[4] + 3);
+wipe("banks", a[5]);
+pan(panOf("banks"), 1, -0.7, a[5], e[5] + 3);
 const canoe = $("#canoe");
-tl.fromTo(canoe, { x: () => 0.78 * PW() }, { x: () => 0.06 * PW(), duration: WEIGHT[4] + 1, ease: "sine.inOut" }, a[4] + 0.5);
+tl.fromTo(canoe, { x: () => 0.78 * PW() }, { x: () => 0.06 * PW(), duration: WEIGHT[5] + 1, ease: "sine.inOut" }, a[5] + 0.5);
 
 // The port (5–6): a tug pushes past; the ship slides in and lies alongside
-wipe("port", a[5]);
-pan(panOf("port"), 1, -0.6, a[5], e[6] + 3);
-tl.fromTo(".rp-tug", { x: () => 0.86 * PW() }, { x: () => 0.22 * PW(), duration: e[6] - a[5] }, a[5]);
+wipe("port", a[6]);
+pan(panOf("port"), 1, -0.6, a[6], e[7] + 3);
+tl.fromTo(".rp-tug", { x: () => 0.86 * PW() }, { x: () => 0.22 * PW(), duration: e[7] - a[6] }, a[6]);
 const ship = $("#ship");
-tl.fromTo(ship, { x: () => 1.02 * PW() }, { x: () => (PW() - ship.offsetWidth) / 2, duration: 8, ease: "power2.out" }, a[5] + 1);
-tl.to(ship, { x: () => (PW() - ship.offsetWidth) / 2 - 0.05 * PW(), duration: e[6] - a[5] - 9 }, a[5] + 9);
+tl.fromTo(ship, { x: () => 1.02 * PW() }, { x: () => (PW() - ship.offsetWidth) / 2, duration: 8, ease: "power2.out" }, a[6] + 1);
+tl.to(ship, { x: () => (PW() - ship.offsetWidth) / 2 - 0.05 * PW(), duration: e[7] - a[6] - 9 }, a[6] + 9);
 
 // The nets (7–8): lean in towards the nets as a kite crosses, then step back into the warm afternoon and hold
-wipe("nets", a[7]);
+wipe("nets", a[8]);
 const netsPan = $("#nets-pan");
-tl.fromTo(netsPan, { scale: 1, x: () => over(netsPan) * 0.4 }, { scale: 1.16, x: () => -over(netsPan) * 0.1, duration: WEIGHT[7], ease: "sine.inOut" }, a[7]);
-tl.to(netsPan, { scale: 1, x: 0, duration: WEIGHT[8] + 2, ease: "sine.inOut" }, a[8]);
-tl.fromTo("#warm", { opacity: 0 }, { opacity: 0.55, duration: WEIGHT[8] + 2 }, a[8]);
-tl.fromTo("#kite", { x: () => 1.04 * PW(), y: 0 }, { x: () => -0.32 * PH(), y: () => 0.06 * PH(), duration: 13, ease: "none" }, a[7] + 1);
+tl.fromTo(netsPan, { scale: 1, x: () => over(netsPan) * 0.4 }, { scale: 1.16, x: () => -over(netsPan) * 0.1, duration: WEIGHT[8], ease: "sine.inOut" }, a[8]);
+tl.to(netsPan, { scale: 1, x: 0, duration: WEIGHT[9] + 2, ease: "sine.inOut" }, a[9]);
+tl.fromTo("#warm", { opacity: 0 }, { opacity: 0.55, duration: WEIGHT[9] + 2 }, a[9]);
+tl.fromTo("#kite", { x: () => 1.04 * PW(), y: 0 }, { x: () => -0.32 * PH(), y: () => 0.06 * PH(), duration: 13, ease: "none" }, a[8] + 1);
 tl.set({}, {}, 100);
 
 // ---------- per-frame: which scenes are live, which sentence is being read, the boat, the sound ----------
 const voyageBoat = $("#voyage-boat"), vline = $("#voyage-line");
-const stopsAt = [0, a[3], a[4], a[5], a[7]];
+const stopsAt = [0, a[4], a[5], a[6], a[8]];          // Kochi, hyacinth, the banks, the port, the nets
 $$(".rd-voyage__stop").forEach((s, k) => (s.style.left = `${(stopsAt[k] / END) * 100}%`));
 const stops = $$(".rd-voyage__stop");
 const audio = createOnamAudio("/stories/guest-of-onam/audio/boat-rumble.m4a");
@@ -139,8 +152,10 @@ function sync() {
   audio.progress(audioT(T));
 }
 tl.eventCallback("onUpdate", sync);
+// Fold 1's soundscape fades out as the fold scrolls away (the later sections bring their own recordings)
+gsap.ticker.add(() => { const fr = fold.getBoundingClientRect(); audio.level(Math.min(1, Math.max(0, fr.bottom / innerHeight - 0.15))); });
 sync();
-const current = () => { let n = "city"; for (const [s, from, , full] of RANGE) if (T >= Math.min(full, from + 2)) n = s; return n; };
+const current = () => { let n = "landing"; for (const [s, from, , full] of RANGE) if (T >= Math.min(full, from + 2)) n = s; return n; };
 
 // ---------- hyacinth drifts away from the pointer ----------
 const pointer = { x: -9999, y: -9999, live: false };
@@ -219,6 +234,7 @@ panel.addEventListener("pointerleave", () => { pointer.live = false; repel(); })
 const soundBtn = $("#sound-toggle");
 async function setSound(next?: boolean) {
   const on = await audio.toggle(next);
+  window.dispatchEvent(new CustomEvent("onam-sound", { detail: on }));      // the later sections listen for this
   soundBtn.setAttribute("aria-pressed", String(on));
   $(".onam-sound__label", soundBtn).textContent = on ? "Sound on" : "Sound off";
 }

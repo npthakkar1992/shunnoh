@@ -10,6 +10,7 @@ export function createOnamAudio(rumbleUrl: string) {
   let cityFilter: BiquadFilterNode;
   const L: Record<string, Layer> = {};
   let on = false;
+  let lvl = 1;
   let T = 0;
   let lastT = 0;
   let timer: number | undefined;
@@ -125,7 +126,7 @@ export function createOnamAudio(rumbleUrl: string) {
   }
 
   function apply() {
-    if (!ctx) return;
+    if (!ctx || !L.cityfx) return; // still building (the rumble recording is loading)
     const t = now(), set = (n: string, v: number) => L[n].gain.gain.setTargetAtTime(v, t, 0.35);
     const doors = ramp(T, 15.5, 18.6);
     set("city", 0.5 * (1 - ramp(T, 18.6, 26)) * (1 - 0.45 * doors));
@@ -154,11 +155,13 @@ export function createOnamAudio(rumbleUrl: string) {
       if (on && !ctx) { await build(); timer = window.setInterval(schedule, 420); }
       if (!ctx) return on;
       if (on) await ctx.resume();
-      master.gain.setTargetAtTime(on ? 0.9 : 0, ctx.currentTime, 0.4);
+      master.gain.setTargetAtTime(on ? 0.9 * lvl : 0, ctx.currentTime, 0.4);
       lastT = T; apply();
       return on;
     },
     progress(t: number) { T = t; apply(); },
+    /** 0–1: how much of Fold 1's soundscape to let through (it fades out once the fold has scrolled past) */
+    level(v: number) { if (Math.abs(v - lvl) < 0.02) return; lvl = v; if (ctx && on) master.gain.setTargetAtTime(0.9 * lvl, ctx.currentTime, 0.5); },
     dispose() { if (timer) clearInterval(timer); ctx?.close(); },
   };
 }
