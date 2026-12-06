@@ -1,0 +1,170 @@
+---
+// The Guest of Onam — the trail page (read-first).
+// Landing image → map of Kerala with the trip details → ten painted scenes → one screen per section with real trip photos.
+// Each section: the summary as the main read, photos to the right, the full text behind 'Read in detail'.
+// Before the sections: the trail in ten painted scenes, pinned, one scene per scroll.
+// One scroll moves one screen. No sound.
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import "../../../styles/onam-trail.css";
+import { existsSync } from "node:fs";
+import { STOPS, PLACES, FACTS, MAP, HERO } from "../../../scripts/onam-trail-data";
+
+// the route: place to place with a gentle bend, then a long arc home
+const bend = (a: number[], b: number[], k: number) => { const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1]; return `Q${(mx - dy * k).toFixed(1)},${(my + dx * k).toFixed(1)} ${b[0]},${b[1]}`; };
+const o = PLACES.map((p) => p.at);
+const K = [0.22, -0.2, -0.22, 0.24, -0.3];
+const legs = K.map((k, i) => `M${o[i].join(",")} ${bend(o[i], o[(i + 1) % o.length], k)}`);   // one leg per step, so the line reaches each place as its pin appears
+const route = `M${o[0].join(",")} ` + K.map((k, i) => bend(o[i], o[(i + 1) % o.length], k)).join(" ");
+// a portrait landing image for phones, used once it exists (ready assets/s00/s00_landing-natural-phone.png)
+const hasPhone = existsSync(`${process.cwd()}/public${HERO.phone.src}`);
+const pin = PLACES;
+---
+<BaseLayout title="The Guest of Onam — Shunnoh" description="A 9-day trail through Kerala's Onam, timed to the festival days." noindex={true}>
+  <main class="trail" id="trail">
+    <header class="tr-bar">
+      <a href="/" class="tr-bar__mark" aria-label="Shunnoh — home">Shunnoh</a>
+      <button class="tr-bar__count" id="tr-count" type="button" aria-label="Sections of the trail" aria-expanded="false" aria-controls="tr-rail"></button>
+    </header>
+
+    <nav class="tr-rail" id="tr-rail" aria-label="Sections of the trail">
+      <ol>
+        {STOPS.map((s) => (
+          <li><a href={`#${s.id}`} data-target={s.id}><i aria-hidden="true"></i><span><b>{s.num}</b>{s.title}</span></a></li>
+        ))}
+      </ol>
+    </nav>
+
+    <!-- 1 · Landing -->
+    <section class="tr-screen tr-hero" id="top" data-screen>
+      <div class="tr-hero__head">
+        <p class="tr-label">A journey of being</p>
+        <h1 class="tr-hero__title">The Guest <em>of Onam</em></h1>
+      </div>
+      <figure class={`tr-hero__fig${hasPhone ? " has-phone" : ""}`}>
+        <picture>
+          {hasPhone && <source media="(max-width: 860px)" srcset={`${HERO.phone.sm} 760w, ${HERO.phone.src} 1200w`} sizes="100vw" />}
+          <img id="tr-hero-img" src={HERO.natural.src} srcset={`${HERO.natural.sm} 760w, ${HERO.natural.src} 1376w`} sizes="100vw" alt={HERO.alt} fetchpriority="high" />
+        </picture>
+      </figure>
+      <p class="tr-hero__intro">Onam arrives smelling of wet earth drying in the sun. The monsoon has spent itself, the paddy is in, the flowers are in full bloom, and all of Kerala is preparing for a guest: a king sent beneath the earth, allowed once a year to come home.</p>
+      <a class="tr-cue" href="#map" data-target="map">The trail <span aria-hidden="true">↓</span></a>
+    </section>
+
+    <!-- 2 · The map and the trip details -->
+    <section class="tr-screen tr-map" id="map" data-screen>
+      <div class="tr-map__text">
+        <p class="tr-label">The trail</p>
+        <h2 class="tr-map__title">Nine days through <em>Kerala’s Onam</em></h2>
+        <p class="tr-map__lede">This trail revolves around Onam, from the temple that gave the festival its name to the river at Aranmula, through Kerala at its prime, along bund roads and backwaters that still hold its oldest stories. A 9-day trail through Kerala’s Onam, timed to the festival days.</p>
+        <dl class="tr-facts">
+          {FACTS.map((f) => (<div><dt>{f.k}</dt><dd>{f.v}{f.note && <small>{f.note}</small>}</dd></div>))}
+        </dl>
+        <ol class="tr-places" id="tr-places">
+          {pin.map((p, i) => (
+            <li style={`--i:${i}`}><a href={`#${p.first}`} data-target={p.first} data-place={p.id}><b>{i + 1}</b><span><strong>{p.name}</strong>{p.line}</span></a></li>
+          ))}
+        </ol>
+      </div>
+      <figure class="tr-map__fig" id="tr-map-fig">
+        <div class="tr-map__frame">
+          <img src={MAP.src} srcset={`${MAP.sm} 510w, ${MAP.src} 848w`} sizes="(max-width: 860px) 92vw, 40vw" alt="" loading="lazy" />
+          <svg viewBox={`0 0 ${MAP.w} ${MAP.h}`} role="group" aria-label="Illustrated map of central Kerala showing the route: Ernakulam, Fort Kochi, Vaikom, Changanassery, Aranmula and back">
+            <defs>
+              <mask id="route-reveal" maskUnits="userSpaceOnUse" x="0" y="0" width={MAP.w} height={MAP.h}>
+                {legs.map((d, i) => <path d={d} pathLength="1" class={`tr-route__reveal${i === legs.length - 1 ? " tr-route__reveal--home" : ""}`} style={`--i:${i}`} />)}
+              </mask>
+            </defs>
+            <path class="tr-route" d={route} mask="url(#route-reveal)" />
+            {pin.map((p, i) => (
+              <a class="tr-pin" href={`#${p.first}`} data-target={p.first} data-place={p.id} style={`--i:${i}`} aria-label={`${p.name}: ${p.line}`}>
+                <g transform={`translate(${p.at[0]} ${p.at[1]})`}>
+                  <circle class="tr-pin__halo" r="4.6" />
+                  <circle class="tr-pin__dot" r="2.3" />
+                  <text class="tr-pin__num" y="1.05">{i + 1}</text>
+                  <text class={`tr-pin__name tr-pin__name--${p.side}`} x={p.side === "r" ? 4.4 : -4.4} y="1.5">{p.name}</text>
+                </g>
+              </a>
+            ))}
+          </svg>
+        </div>
+        <figcaption id="tr-map-cap">Select a place to jump to its part of the story.</figcaption>
+      </figure>
+    </section>
+
+    <!-- 3 · The trail in ten painted scenes: pinned; each scroll changes the scene and the words beside it -->
+    <section class="tr-screen tr-film" id="scenes" data-screen style={`--n:${STOPS.length}`} aria-label="The trail in ten scenes">
+      <div class="tr-film__pin">
+        <div class="tr-film__text">
+          <p class="tr-label">The trail in ten scenes</p>
+          <div class="tr-film__stack">
+            {STOPS.map((s, i) => (
+              <article class={`tr-film__item${i === 0 ? " is-on" : ""}`}>
+                <p class="tr-film__num">{s.num}<small>/ {STOPS.length}</small></p>
+                <p class="tr-label"><span class="tr-tag">{s.place}</span></p>
+                <h3 class="tr-film__title">{s.title}</h3>
+                <p class="tr-film__line">{s.tease}</p>
+                <a class="tr-film__go" href={`#${s.id}`} data-target={s.id}>Read this part ↓</a>
+              </article>
+            ))}
+          </div>
+        </div>
+        <figure class="tr-film__fig" aria-hidden="true">
+          <div class="tr-film__frame">
+            {STOPS.map((s, i) => <img class={i === 0 ? "is-on" : ""} src={s.scene.src} srcset={`${s.scene.sm} 760w, ${s.scene.src} 1600w`} sizes="(max-width: 860px) 92vw, 56vw" alt="" loading="lazy" decoding="async" />)}
+          </div>
+          <div class="tr-film__way" id="tr-film-way">
+            {STOPS.map((_, i) => <i class={i === 0 ? "is-on is-cur" : ""} style={`--k:${(i / (STOPS.length - 1)).toFixed(4)}`}></i>)}
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 4 · One screen per section -->
+    {STOPS.map((s, i) => (
+      <section class="tr-screen tr-stop" id={s.id} data-screen data-stop={i} aria-labelledby={`${s.id}-h`}>
+        <div class="tr-stop__text">
+          <header class="tr-stop__head">
+            <p class="tr-label"><span>{s.num} · The trail</span><span class="tr-tag">{s.place}</span></p>
+            <h2 class="tr-stop__title" id={`${s.id}-h`}>{s.title}</h2>
+          </header>
+          <p class="tr-lede">{s.summary}</p>
+          <button class="tr-more" type="button" aria-expanded="false" aria-controls={`${s.id}-detail`}>
+            <span class="tr-more__label">Read in detail</span><span class="tr-more__arrow" aria-hidden="true"></span>
+          </button>
+          <div class="tr-detail" id={`${s.id}-detail`} hidden>
+            {s.paras.map((p) => <p>{p}</p>)}
+          </div>
+          {STOPS[i + 1]
+            ? <a class="tr-next" href={`#${STOPS[i + 1].id}`} data-target={STOPS[i + 1].id}>Next <b>{STOPS[i + 1].title}</b><span aria-hidden="true">↓</span></a>
+            : <a class="tr-next" href="#end" data-target="end">Next <b>The practical guide</b><span aria-hidden="true">↓</span></a>}
+        </div>
+        <figure class="tr-gal" data-gal>
+          {s.photos.map((p, k) => (
+            <img class={k === 0 ? "is-on" : ""} src={p.src} srcset={`${p.sm} 760w, ${p.src} 1500w`} sizes="(max-width: 860px) 100vw, 46vw" alt={p.alt} loading={i === 0 && k === 0 ? "eager" : "lazy"} decoding="async" />
+          ))}
+          {s.photos.length > 1 && (
+            <div class="tr-gal__ctl">
+              <button type="button" data-dir="-1" aria-label="Previous photo">‹</button>
+              <span class="tr-gal__dots" aria-hidden="true">{s.photos.map((_, k) => <i class={k === 0 ? "is-on" : ""}></i>)}</span>
+              <button type="button" data-dir="1" aria-label="Next photo">›</button>
+            </div>
+          )}
+          <figcaption class="tr-gal__cap" aria-live="polite">{s.photos[0].alt}</figcaption>
+        </figure>
+      </section>
+    ))}
+
+    <!-- The end -->
+    <section class="tr-screen tr-end" id="end" data-screen>
+      <p class="tr-label">The Practical Guide</p>
+      <h2 class="tr-map__title">Plan the <em>trail</em></h2>
+      <p class="tr-end__line">Dates, where to stay, how to get between the stops, and what each meal costs.</p>
+      <p class="tr-end__soon">Coming soon</p>
+      <button class="tr-top" id="tr-top" type="button"><span aria-hidden="true">↑</span> Back to the top</button>
+    </section>
+  </main>
+
+  <script>
+    import "../../../scripts/onam-trail.ts";
+  </script>
+</BaseLayout>
