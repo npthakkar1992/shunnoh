@@ -1,0 +1,142 @@
+---
+// The Guest of Onam — the practical guide: how to plan the trail. Linked from the end of the trail page.
+// Content: src/scripts/onam-plan-data.ts (from "The Guest of Ona1.docx").
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import "../../../styles/onam-trail.css";
+import "../../../styles/onam-plan.css";
+import { BEFORE, NOTES, GLANCE, GROUPS, type Item } from "../../../scripts/onam-plan-data";
+
+// [text](url) → a link; everything else is escaped as text
+const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const rich = (s: string) => esc(s).replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+const label = (i: Item) => (typeof i === "string" ? null : i[0]);
+const text = (i: Item) => rich(typeof i === "string" ? i : i[1]);
+const TRAIL = "/stories/guest-of-onam/trail/";
+---
+<BaseLayout title="Plan the trail — The Guest of Onam — Shunnoh" description="The practical guide to a 9-day trail through Kerala's Onam: dates, where to stay, getting between the stops, and what each meal costs." noindex={true}>
+  <main class="trail plan">
+    <header class="pl-bar">
+      <a href="/" class="tr-bar__mark" aria-label="Shunnoh — home">Shunnoh</a>
+      <a href={`${TRAIL}#end`} class="pl-back"><span aria-hidden="true">←</span> Back to the trail</a>
+    </header>
+
+    <section class="pl-hero">
+      <p class="tr-label">The Guest of Onam · The Practical Guide</p>
+      <h1 class="pl-hero__title">Plan the <em>trail</em></h1>
+      <p class="pl-hero__line">Nine days, five stops, timed to the festival. Dates, where to stay, how to get between the stops, and what each meal costs.</p>
+      <dl class="tr-facts pl-facts">
+        <div><dt>When</dt><dd>Aug – Sept<small>Based on Onam</small></dd></div>
+        <div><dt>Places visited</dt><dd>Ernakulam, Fort Kochi, Vaikom, Changanassery and Aranmula</dd></div>
+        <div><dt>How long</dt><dd>9 days, 8 nights</dd></div>
+      </dl>
+    </section>
+
+    <div class="pl-body">
+      <nav class="pl-toc" aria-label="On this page">
+        <p class="pl-toc__k">On this page</p>
+        <ol>
+          <li><a href="#before">Before you go</a></li>
+          <li><a href="#notes">From my trip</a></li>
+          <li><a href="#glance">At a glance</a></li>
+          {GROUPS.map((g) => <li><a href={`#${g.id}`}><b>{g.num}</b> {g.title}</a></li>)}
+        </ol>
+        <a class="pl-toc__back" href={TRAIL}>← Read the trail</a>
+      </nav>
+
+      <article class="pl-main">
+        <section id="before" class="pl-sec">
+          <h2 class="pl-h2">Before you go</h2>
+          <dl class="pl-tips">
+            {BEFORE.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+          </dl>
+        </section>
+
+        <section id="notes" class="pl-sec">
+          <h2 class="pl-h2">My recommendations and experience of Kerala</h2>
+          <ul class="pl-notes">{NOTES.map((n) => <li>{n}</li>)}</ul>
+        </section>
+
+        <section id="glance" class="pl-sec">
+          <h2 class="pl-h2">At a glance</h2>
+          <div class="pl-table" role="region" aria-label="The stops at a glance" tabindex="0">
+            <table>
+              <thead><tr>{GLANCE.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+              <tbody>{GLANCE.rows.map((r) => <tr><th scope="row">{r[0]}</th>{r.slice(1).map((c, i) => <td data-k={GLANCE.head[i + 1]}>{c}</td>)}</tr>)}</tbody>
+            </table>
+          </div>
+        </section>
+
+        {GROUPS.map((g) => (
+          <section id={g.id} class="pl-sec pl-phase">
+            <header class="pl-phase__head">
+              <p class="pl-phase__num">Phase {g.num}<span>{g.days}</span></p>
+              <h2 class="pl-h2">{g.title}</h2>
+              <p class="pl-phase__place">{g.place}</p>
+            </header>
+            {g.parts.map((part) => (
+              <>
+                {part.day.map((d) => (
+                  <div class="pl-day">
+                    <h3 class="pl-day__k">{d.d}</h3>
+                    <div class="pl-day__t">
+                      {d.paras.map((p) => <p>{p}</p>)}
+                      {d.note && <p class="pl-note"><b>Note</b> {d.note}</p>}
+                    </div>
+                  </div>
+                ))}
+                <aside class="pl-stop" aria-label={`The stop: ${part.stop.name}`}>
+                  <p class="pl-stop__k">The stop</p>
+                  <h3 class="pl-stop__name">{part.stop.name}</h3>
+                  <dl class="pl-stop__info">
+                    {part.stop.info.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+                  </dl>
+                  <div class="pl-stop__cols">
+                    <div>
+                      <h4 class="pl-h4">Cost</h4>
+                      <ul class="pl-list pl-list--cost">{part.stop.cost.map((c) => <li>{label(c) && <b>{label(c)}</b>}<span set:html={text(c)} /></li>)}</ul>
+                    </div>
+                    {part.stop.eat && (
+                      <div>
+                        <h4 class="pl-h4">Eat</h4>
+                        <ul class="pl-list">{part.stop.eat.map((e) => <li>{label(e) && <b>{label(e)}</b>}<span set:html={text(e)} /></li>)}</ul>
+                      </div>
+                    )}
+                  </div>
+                  {part.stop.good.map((gk) => (
+                    <div class="pl-good">
+                      <h4 class="pl-h4">Good to know{gk.head && <span> · {gk.head}</span>}</h4>
+                      <ul class="pl-list">{gk.items.map((e) => <li>{label(e) && <b>{label(e)}</b>}<span set:html={text(e)} /></li>)}</ul>
+                    </div>
+                  ))}
+                </aside>
+              </>
+            ))}
+          </section>
+        ))}
+
+        <footer class="pl-end">
+          <p class="tr-label">The Guest of Onam</p>
+          <p class="pl-end__line">Read the trail this plan was made from, one place at a time.</p>
+          <div class="pl-end__links">
+            <a class="tr-top" href={TRAIL}><span aria-hidden="true">←</span> Back to the trail</a>
+            <a class="tr-top" href="/">Shunnoh home</a>
+          </div>
+        </footer>
+      </article>
+    </div>
+  </main>
+
+  <script>
+    // contents: mark the part being read
+    const links = [...document.querySelectorAll<HTMLAnchorElement>(".pl-toc li a")];
+    const secs = links.map((a) => document.querySelector<HTMLElement>(a.hash)!).filter(Boolean);
+    const sync = () => {
+      const y = innerHeight * 0.3;
+      let k = 0;
+      secs.forEach((s, i) => { if (s.getBoundingClientRect().top <= y) k = i; });
+      links.forEach((a, i) => a.classList.toggle("is-on", i === k));
+    };
+    addEventListener("scroll", sync, { passive: true });
+    sync();
+  </script>
+</BaseLayout>

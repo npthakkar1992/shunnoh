@@ -1,0 +1,123 @@
+/* ============================================================
+   The Guest of Onam — the practical guide (plan page)
+   Uses the trail page's tokens (.trail); a plain, long reading page.
+   ============================================================ */
+html:has(.plan) { scroll-behavior: smooth; scroll-padding-top: 84px; }
+.plan { --col: 46rem; padding-bottom: 40px; }
+.plan a { color: inherit; }
+
+/* top bar */
+.pl-bar { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; height: 64px; padding: 0 var(--pad);
+  background: rgba(245, 240, 232, 0.94); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 1px 0 rgba(201, 162, 74, 0.35); }
+.pl-bar .tr-bar__mark { text-shadow: none; display: inline-flex; align-items: center; min-height: 44px; }
+.pl-back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font: 500 11px/1 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; color: var(--ink); }
+.pl-back:hover { color: var(--label); }
+
+/* hero */
+.pl-hero { max-width: 62rem; margin: 0 auto; padding: clamp(48px, 9vh, 96px) var(--pad) clamp(28px, 5vh, 48px); text-align: center; }
+.pl-hero .tr-label { justify-content: center; }
+.pl-hero__title { font-family: var(--display); font-weight: 400; font-size: clamp(2.6rem, 5vw + 1rem, 4.6rem); line-height: 1.04; letter-spacing: -0.02em; margin: 16px 0 14px; }
+.pl-hero__line { font-family: var(--serif); font-style: italic; font-size: clamp(1.15rem, 1vw + 0.8rem, 1.5rem); line-height: 1.5; color: var(--body); max-width: 40rem; margin: 0 auto clamp(26px, 4vh, 40px); }
+.pl-facts { text-align: left; max-width: 46rem; margin: 0 auto; }
+
+/* body: contents on the left, the guide in one column */
+.pl-body { display: grid; grid-template-columns: 15rem minmax(0, var(--col)); gap: clamp(32px, 5vw, 80px); justify-content: center; padding: clamp(20px, 4vh, 40px) var(--pad) 0; }
+.pl-toc { position: sticky; top: 96px; align-self: start; font-family: var(--serif); }
+.pl-toc__k { font: 500 11px/1 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; color: var(--stone); margin: 0 0 12px; }
+.pl-toc ol { list-style: none; margin: 0 0 18px; padding: 0 0 0 14px; border-left: 1px solid var(--gold-soft); }
+.pl-toc li a { display: block; padding: 6px 0; font-size: 1.06rem; line-height: 1.3; text-decoration: none; color: var(--body); }
+.pl-toc li a:hover, .pl-toc li a.is-on { color: var(--ink); }
+.pl-toc li a.is-on { font-style: italic; }
+.pl-toc b { font: 500 11px/1 var(--sans); letter-spacing: 0.1em; color: #8a6d2a; margin-right: 4px; }
+.pl-toc__back { font: 500 11px/1 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; color: var(--label); }
+
+.pl-main { min-width: 0; }
+.pl-sec { padding: clamp(28px, 5vh, 48px) 0; border-top: 1px solid var(--gold-soft); }
+.pl-sec:first-child { border-top: 0; padding-top: 0; }
+.pl-h2 { font-family: var(--display); font-weight: 400; font-size: clamp(1.7rem, 1.4vw + 1.1rem, 2.4rem); line-height: 1.12; letter-spacing: -0.015em; margin: 0 0 20px; }
+.pl-h4 { font: 500 11px/1 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; color: var(--label); margin: 0 0 12px; }
+.pl-h4 span { color: var(--stone); }
+.pl-day__t p, .pl-phase__place, .pl-end__line, .pl-notes li, .pl-tips dd, .pl-list li, .pl-stop__info dd { font-family: var(--serif); font-size: clamp(1.1rem, 0.3vw + 1rem, 1.24rem); line-height: 1.62; color: var(--ink); }
+
+/* before you go */
+.pl-tips { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0; }
+.pl-tips div { padding: 18px 20px; border-radius: 10px; background: var(--paper); box-shadow: 0 0 0 1px rgba(201, 162, 74, 0.45); }
+.pl-tips dt { font-family: var(--display); font-size: 1.15rem; margin-bottom: 6px; }
+.pl-tips dd { margin: 0; font-size: 1.08rem; line-height: 1.55; color: var(--body); }
+
+/* notes from the trip */
+.pl-notes { list-style: none; margin: 0; padding: 0; counter-reset: n; }
+/* number and first line share a baseline */
+.pl-notes li { display: grid; grid-template-columns: 30px minmax(0, 1fr); align-items: baseline; padding: 0 0 18px; margin: 0; counter-increment: n; }
+.pl-notes li::before { content: counter(n, decimal-leading-zero); font: 500 11px/1 var(--sans); letter-spacing: 0.1em; color: #8a6d2a; }
+
+/* at a glance */
+.pl-table { overflow-x: auto; border-radius: 10px; box-shadow: 0 0 0 1px rgba(201, 162, 74, 0.55); background: var(--paper); }
+.pl-table table { width: 100%; min-width: 34rem; border-collapse: collapse; font-family: var(--serif); font-size: 1.06rem; line-height: 1.4; }
+.pl-table th, .pl-table td { text-align: left; vertical-align: top; padding: 13px 16px; border-bottom: 1px solid rgba(201, 162, 74, 0.3); }
+.pl-table thead th { font: 500 11px/1.2 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--stone); background: rgba(201, 162, 74, 0.08); }
+.pl-table tbody th { font-family: var(--display); font-weight: 500; }
+.pl-table tr:last-child > * { border-bottom: 0; }
+
+/* a phase */
+.pl-phase__head { margin-bottom: 22px; }
+.pl-phase__num { display: flex; gap: 14px; align-items: baseline; font: 500 11px/1 var(--sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--label); margin: 0 0 10px; }
+.pl-phase__num span { color: var(--stone); }
+.pl-phase .pl-h2 { margin-bottom: 6px; }
+.pl-phase__place { font-style: italic; color: var(--body); margin: 0; }
+.pl-day { display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); gap: 18px; padding: 18px 0 4px; }
+.pl-day__k { font-family: var(--display); font-weight: 400; font-style: italic; font-size: 1.3rem; color: var(--terracotta); margin: 0; padding-top: 0.15em; }
+.pl-day__t p { margin: 0 0 0.95em; }
+.pl-day__t .pl-note { padding: 10px 14px; border-left: 2px solid var(--gold); background: rgba(201, 162, 74, 0.08); font-size: 1.06rem; }
+.pl-note b { font: 500 11px/1 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; color: #8a6d2a; margin-right: 8px; }
+
+/* the stop card */
+.pl-stop { margin: 18px 0 26px; padding: clamp(20px, 3vw, 32px); border-radius: 14px; background: var(--paper); box-shadow: 0 0 0 1px rgba(201, 162, 74, 0.55), 0 24px 50px -36px rgba(40, 30, 20, 0.5); }
+.pl-stop__k { font: 500 11px/1 var(--sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--green); margin: 0 0 8px; }
+.pl-stop__name { font-family: var(--display); font-weight: 400; font-size: clamp(1.35rem, 1vw + 1rem, 1.7rem); line-height: 1.2; margin: 0 0 18px; }
+.pl-stop__info { margin: 0 0 22px; }
+.pl-stop__info div { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 14px; padding: 10px 0; border-top: 1px solid rgba(201, 162, 74, 0.28); }
+.pl-stop__info dt { font: 500 11px/1.4 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--stone); padding-top: 0.35em; }
+.pl-stop__info dd { margin: 0; font-size: 1.1rem; line-height: 1.55; }
+.pl-stop__cols { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 28px; margin-bottom: 10px; }
+.pl-stop__cols > div:only-child { grid-column: 1 / -1; }
+.pl-list { list-style: none; margin: 0 0 14px; padding: 0; }
+.pl-list li { position: relative; padding: 0 0 10px 16px; }
+.pl-stop .pl-list li { font-size: 1.08rem; line-height: 1.55; }
+.pl-list li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+.pl-list b { display: block; font-family: var(--display); font-weight: 500; font-size: 1.02rem; line-height: 1.35; margin-bottom: 2px; }
+.pl-list--cost b { display: inline; margin-right: 6px; }
+.pl-list--cost b::after { content: ":"; }
+.pl-list a { color: var(--label); text-underline-offset: 3px; }
+.pl-good { margin-top: 6px; padding-top: 16px; border-top: 1px solid rgba(201, 162, 74, 0.28); }
+
+/* end */
+.pl-end { padding: clamp(40px, 7vh, 72px) 0 20px; border-top: 1px solid var(--gold-soft); text-align: center; }
+.pl-end .tr-label { justify-content: center; }
+.pl-end__line { font-style: italic; color: var(--body); margin: 12px 0 0; }
+.pl-end__links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.pl-end__links .tr-top { text-decoration: none; margin-top: 24px; }
+
+@media (max-width: 960px) {
+  .pl-body { grid-template-columns: minmax(0, 1fr); }
+  .pl-toc { display: none; }
+}
+@media (max-width: 860px) {
+  .pl-bar { height: 52px; padding: 0 16px; }
+  .pl-bar .tr-bar__mark { font-size: 23px; }
+  .pl-hero { padding-top: 36px; }
+  .pl-tips { grid-template-columns: minmax(0, 1fr); }
+  .pl-day { grid-template-columns: minmax(0, 1fr); gap: 4px; padding-top: 14px; }
+  .pl-stop__info div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .pl-stop__cols { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .pl-notes li { grid-template-columns: 26px minmax(0, 1fr); }
+  /* at a glance: one card per stop instead of a wide table */
+  .pl-table { overflow: visible; background: none; box-shadow: none; }
+  .pl-table table, .pl-table tbody, .pl-table tr, .pl-table th, .pl-table td { display: block; min-width: 0; }
+  .pl-table thead { display: none; }
+  .pl-table tr { margin-bottom: 12px; padding: 14px 16px 6px; border-radius: 10px; background: var(--paper); box-shadow: 0 0 0 1px rgba(201, 162, 74, 0.5); }
+  .pl-table th, .pl-table td { padding: 0 0 8px; border: 0; }
+  .pl-table tbody th { font-size: 1.15rem; padding-bottom: 10px; }
+  .pl-table td { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 10px; }
+  .pl-table td::before { content: attr(data-k); font: 500 10.5px/1.5 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--stone); padding-top: 0.2em; }
+}
