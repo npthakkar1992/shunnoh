@@ -7,7 +7,7 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const wide = matchMedia("(min-width: 861px)");
 const screens = $$<HTMLElement>("[data-screen]");
 const stops = $$<HTMLElement>("[data-stop]");
-const film = document.getElementById("scenes");   // the ten painted scenes: one tall, pinned screen
+const film = document.getElementById("scenes");   // the ten painted scenes: one screen that plays on its own
 
 // ── moving between screens ──
 let busy = 0;   // time until which wheel input is swallowed
@@ -33,11 +33,6 @@ const current = () => { const mid = innerHeight / 2; return Math.max(0, screens.
 // One wheel gesture or key press = one screen. A screen taller than the window (an opened section) scrolls normally until its edge.
 const page = (dir: 1 | -1): boolean => {
   const i = current(), r = screens[i].getBoundingClientRect();
-  if (film && screens[i] === film) {   // inside the painted scenes, one gesture = one scene
-    const top = topOf(film), range = film.offsetHeight - innerHeight, n = filmItems.length - 1;
-    const k = Math.round(((scrollY - top) / range) * n) + dir;
-    if (k >= 0 && k <= n) { scrollToY(top + (range * k) / n, 700); return true; }
-  }
   if (dir > 0 && r.bottom > innerHeight + 6) return false;   // more of this screen below
   if (dir < 0 && r.top < -6) return false;                    // more of this screen above
   const next = screens[i + dir];
@@ -90,33 +85,43 @@ stops.forEach((s) => {
   });
 });
 
-// ── the ten painted scenes: the scroll position picks the scene, the words and how far the line is filled ──
-const filmItems = film ? $$(".tr-film__item", film) : [];
+// ── the ten painted scenes: they change on their own, in a loop, while the screen is in view ──
+// It always plays while in view (with reduced motion the scenes simply swap, without movement); the Pause button stops it,
+// and a dot jumps to its scene.
 if (film) {
-  const pics = $$(".tr-film__frame img", film), dots = $$(".tr-film__way i", film), way = document.getElementById("tr-film-way")!;
-  let on = -1;
-  const set = () => {
-    const r = film.getBoundingClientRect(), p = Math.max(0, Math.min(1, -r.top / (r.height - innerHeight)));
-    const k = Math.round(p * (filmItems.length - 1));
-    if (k === on) return;
+  const items = $$(".tr-film__item", film), pics = $$(".tr-film__frame img", film), dots = $$<HTMLButtonElement>(".tr-film__way button", film);
+  const way = document.getElementById("tr-film-way")!, btn = document.getElementById("tr-film-play") as HTMLButtonElement;
+  const HOLD = 5200;
+  let on = 0, timer = 0, seen = false, stopped = false;
+  const show = (k: number) => {
+    const back = k < on;   // looping round to the first scene: the old one leaves downwards
     on = k;
-    [filmItems, pics].forEach((list) => list.forEach((el, i) => { el.classList.toggle("is-on", i === k); el.classList.toggle("is-past", i < k); }));
+    [items, pics].forEach((list) => list.forEach((el, i) => { el.classList.toggle("is-on", i === k); el.classList.toggle("is-past", !back && i < k); }));
     dots.forEach((d, i) => { d.classList.toggle("is-on", i <= k); d.classList.toggle("is-cur", i === k); });
-    way.style.setProperty("--p", String(k / (filmItems.length - 1)));
+    way.style.setProperty("--p", String(k / (items.length - 1)));
+    pics[(k + 1) % pics.length].loading = "eager";   // the next scene is ready before it is shown
   };
-  addEventListener("scroll", set, { passive: true });
-  addEventListener("resize", set);
-  set();
+  const tick = () => { clearTimeout(timer); if (seen && !stopped) timer = window.setTimeout(() => { show((on + 1) % items.length); tick(); }, HOLD); };
+  const label = () => { btn.setAttribute("aria-pressed", String(stopped)); btn.querySelector(".tr-film__play-k")!.textContent = stopped ? "Play" : "Pause"; };
+  btn.addEventListener("click", () => { stopped = !stopped; label(); tick(); });
+  dots.forEach((d, i) => d.addEventListener("click", () => { show(i); tick(); }));
+  new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting && e.intersectionRatio > 0.3; if (seen !== was) tick(); }, { threshold: [0, 0.3, 0.6, 1] }).observe(film);
+  document.addEventListener("visibilitychange", () => { seen = seen && !document.hidden; if (!document.hidden) { const r = film.getBoundingClientRect(); seen = r.top < innerHeight / 2 && r.bottom > innerHeight / 2; } tick(); });
+  label();
+  show(0);
 }
 
 // ── photos ──
 $$<HTMLElement>("[data-gal]").forEach((gal) => {
   const imgs = $$<HTMLImageElement>("img", gal), dots = $$(".tr-gal__dots i", gal), cap = gal.querySelector(".tr-gal__cap")!;
+  const fill = (im: HTMLImageElement) => gal.style.setProperty("--fill", `url("${im.currentSrc || im.getAttribute("src")}")`);   // the blurred filler behind the whole photo
+  fill(imgs[0]);
   if (imgs.length < 2) return;
   let n = 0;
   const show = (k: number) => {
     n = (k + imgs.length) % imgs.length;
     imgs.forEach((im, i) => im.classList.toggle("is-on", i === n));
+    fill(imgs[n]);
     dots.forEach((d, i) => d.classList.toggle("is-on", i === n));
     cap.textContent = imgs[n].alt;
   };

@@ -2,7 +2,7 @@
 // The Guest of Onam — the trail page (read-first).
 // Landing image → map of Kerala with the trip details → ten painted scenes → one screen per section with real trip photos.
 // Each section: the summary as the main read, photos to the right, the full text behind 'Read in detail'.
-// Before the sections: the trail in ten painted scenes, pinned, one scene per scroll.
+// Before the sections: the trail in ten painted scenes, one screen that plays through them on its own, in a loop.
 // One scroll moves one screen. No sound.
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import "../../../styles/onam-trail.css";
@@ -91,14 +91,17 @@ const pin = PLACES;
       </figure>
     </section>
 
-    <!-- 3 · The trail in ten painted scenes: pinned; each scroll changes the scene and the words beside it -->
-    <section class="tr-screen tr-film" id="scenes" data-screen style={`--n:${STOPS.length}`} aria-label="The trail in ten scenes">
+    <!-- 3 · The trail in ten painted scenes: one screen; the scenes change on their own, in a loop (dots pick one, the button pauses) -->
+    <section class="tr-screen tr-film" id="scenes" data-screen aria-roledescription="carousel" aria-label="The trail in ten scenes">
       <div class="tr-film__pin">
         <div class="tr-film__text">
-          <p class="tr-label">The trail in ten scenes</p>
-          <div class="tr-film__stack">
+          <div class="tr-film__head">
+            <p class="tr-label">The trail in ten scenes</p>
+            <button class="tr-film__play" id="tr-film-play" type="button" aria-pressed="false"><span class="tr-film__play-k">Pause</span></button>
+          </div>
+          <div class="tr-film__stack" aria-live="off">
             {STOPS.map((s, i) => (
-              <article class={`tr-film__item${i === 0 ? " is-on" : ""}`}>
+              <article class={`tr-film__item${i === 0 ? " is-on" : ""}`} aria-roledescription="slide" aria-label={`${i + 1} of ${STOPS.length}`}>
                 <p class="tr-film__num">{s.num}<small>/ {STOPS.length}</small></p>
                 <p class="tr-label"><span class="tr-tag">{s.place}</span></p>
                 <h3 class="tr-film__title">{s.title}</h3>
@@ -108,12 +111,12 @@ const pin = PLACES;
             ))}
           </div>
         </div>
-        <figure class="tr-film__fig" aria-hidden="true">
+        <figure class="tr-film__fig">
           <div class="tr-film__frame">
             {STOPS.map((s, i) => <img class={i === 0 ? "is-on" : ""} src={s.scene.src} srcset={`${s.scene.sm} 760w, ${s.scene.src} 1600w`} sizes="(max-width: 860px) 92vw, 56vw" alt="" loading="lazy" decoding="async" />)}
           </div>
           <div class="tr-film__way" id="tr-film-way">
-            {STOPS.map((_, i) => <i class={i === 0 ? "is-on is-cur" : ""} style={`--k:${(i / (STOPS.length - 1)).toFixed(4)}`}></i>)}
+            {STOPS.map((s, i) => <button type="button" class={i === 0 ? "is-on is-cur" : ""} style={`--k:${(i / (STOPS.length - 1)).toFixed(4)}`} aria-label={`Scene ${i + 1}: ${s.title}`}></button>)}
           </div>
         </figure>
       </div>
@@ -140,7 +143,7 @@ const pin = PLACES;
         </div>
         <figure class="tr-gal" data-gal>
           {s.photos.map((p, k) => (
-            <img class={k === 0 ? "is-on" : ""} src={p.src} srcset={`${p.sm} 760w, ${p.src} 1500w`} sizes="(max-width: 860px) 100vw, 46vw" alt={p.alt} loading={i === 0 && k === 0 ? "eager" : "lazy"} decoding="async" />
+            <img class={k === 0 ? "is-on" : ""} src={p.src} srcset={`${p.sm} 1280w, ${p.src} 2560w`} sizes="(max-width: 860px) 100vw, 80vw" alt={p.alt} loading={i === 0 && k === 0 ? "eager" : "lazy"} decoding="async" />
           ))}
           {s.photos.length > 1 && (
             <div class="tr-gal__ctl">
