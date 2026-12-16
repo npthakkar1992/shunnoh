@@ -57,13 +57,13 @@ export const SECTIONS: Section[] = [
       { scene: "church", para: true, text: "Over the following days, Fort Kochi reveals its older layers. Its quietly standing churches, one of which once held the grave of Vasco da Gama." },
       { scene: "tombs", text: "The old cemetery, its tombs weathered and leaning." },
       { scene: "cannon", text: "The beach, with the first Portuguese cannon standing as a reminder that before this place was a postcard, it was a fort." },
-      { scene: "nets", text: "And the Chinese nets, still standing strong along the shore, surviving more on history rather than the math of catch." },
+      { scene: "nets", text: "And the Chinese nets, still standing strong along the shore, surviving more on history than the maths of the catch." },
     ],
   },
   // ------------------------------------------------------------------ 03 Mattancherry
   {
     id: "s03", num: "03 · The Trail", title: "Mattancherry, <em>Jew Town</em>",
-    summary: "Narrow lanes lined with antiques and wooden masks with spice still thick in the air, lead you to the country’s oldest synagogue, whispering its history once shaped by the palace nearby.",
+    summary: "Narrow lanes lined with antiques and wooden masks, spice still thick in the air, lead you to the country’s oldest synagogue, whispering its history once shaped by the palace nearby.",
     scenes: {
       spice: { img: "s03_key_01-spice-road", alt: "Old spice godowns with sacks of pepper, ginger and cardamom" },
       palace: { img: "s03_key_02-palace", alt: "Mattancherry Palace and its ornate gateway" },
@@ -74,7 +74,7 @@ export const SECTIONS: Section[] = [
         life: [{ t: "swing", src: `${A}/s03/s03_sp_brass-lamps.webp`, w: 22, x: 12, y: -6, anchor: "panel" }] },
     },
     beats: [
-      { scene: "spice", text: "From Fort Kochi, the road runs on into Mattancherry, Jew Town, where the past lives on in the present. The lanes still smell of the history that once built the place; spices. The old godowns still in business making the air thick enough to taste: the bite of black pepper, the sharpness of ginger, and the sweetness of cardamom." },
+      { scene: "spice", text: "From Fort Kochi, the road runs on into Mattancherry, Jew Town, where the past lives on in the present. The lanes still smell of the history that once built the place; spices. The old godowns, still in business, fill the air until you can almost taste it: the bite of black pepper, the sharpness of ginger, and the sweetness of cardamom." },
       { scene: "palace", text: "The whole town built around the palace of the king back then," },
       { scene: "murals", text: "now a museum." },
       { scene: "synagogue", text: "And at the end of the lane stands the oldest active synagogue in the country. Walking over its hand-painted tiles, past the golden crowns and copper plates once presented by kings as royal privileges and trade permissions, makes you drift into the past." },
@@ -128,7 +128,7 @@ export const SECTIONS: Section[] = [
     beats: [
       { scene: "roads", text: "Far from Fort Kochi, beyond the edge of the main city, lies Thrikkakara, the temple where Onam is said to have begun. And on the eve of Thiruvonam (the main day of Onam), it comes to life: the roads leading in glow with lights, flowers everywhere, and the beats of instruments fill the air." },
       { scene: "elephants", text: "As evening falls, a procession of elephants steps out, huge and slow, foreheads covered in gleaming gold, mahouts perched high on their backs holding the muthukuda (a brightly coloured, embroidered ceremonial parasol)." },
-      { scene: "music", text: "The temple thumps with music: the beat of drums, the piercing call of pipes, and the clash of cymbals, all build together until the sound is not just heard but felt in the chest." },
+      { scene: "music", text: "The temple thumps with music: the beat of drums, the piercing call of pipes, and the clash of cymbals, all build together until the sound lands in your chest." },
       { scene: "lamps", text: "The temple walls are lit with rows of diyas, flickering their warm glow into the darkness." },
       { scene: "mahabali", text: "One corner, marked as the abode of Mahabali, the king who comes home, is lit and decorated with heaps of flowers and garlands, glowing like a room prepared for a returning guest." },
       { scene: "courtyard", text: "The temple hums with people dressed in shiny, crisp clothes, and here more people doesn’t mean crowding, but warmth and joy." },
@@ -151,12 +151,12 @@ export const SECTIONS: Section[] = [
       annadanam: { img: "s06_key_06-annadanam", alt: "People seated in rows for the annadanam" },
     },
     beats: [
-      { scene: "road", text: "Have you heard of a temple revered by both Shiva and Vishnu devotees? That is the Vaikom Sree Mahadev temple. A 1,500 years old temple, though its mythological origins trace it back to the Treta Yuga, as a shrine to Shiva said to have been consecrated by Vishnu himself. An hour from Kochi, past paddy fields and backwater bridges, you reach this ancient temple." },
+      { scene: "road", text: "Have you heard of a temple revered by both Shiva and Vishnu devotees? That is the Vaikom Sree Mahadev temple, a 1,500-year-old temple (though its mythological origins trace it back to the Treta Yuga, as a shrine to Shiva said to have been consecrated by Vishnu himself). An hour from Kochi, past paddy fields and backwater bridges, you reach this ancient temple." },
       { scene: "gate", text: "The angan (courtyard) surrounds it, and the sanctum sits at its centre. Men stand at the gate playing drums and shehnai, the sound readying you for what’s inside." },
       { scene: "shrine", text: "Walk in, and the shrine stands tall, raised among the diyas, where the dark room is just lit with flickering lamps. It doesn’t just demand your attention, it holds it." },
       { scene: "procession", para: true, text: "The temple closes three times a day, and each closing is ceremonial, the three shifts marking different purposes of the deity, each with its own set of rituals. A group of musicians strikes up, drums, cymbals and pipes all at once, and begins to circle the temple, followed by a long line of devotees, round and round, many times over." },
       { scene: "doors", text: "Then comes the ritual of closing the sanctum, slow and deliberate, step by step, so grand it feels like a special occasion. It is not. It happens every day, three times a day." },
-      { scene: "annadanam", para: true, text: "As the doors close, people start gathering, doesn’t matter if it’s weekend or weekday. By midday, the temple grounds are full, everyone waiting for the annadanam, the prasad, a full meal served on a banana leaf. It is believed that Shiva once disguised himself as a devotee here and came to eat the meal, and ever since, sponsoring meals here has been considered a revered act: a meal meant not just for the body but also for the divine." },
+      { scene: "annadanam", para: true, text: "As the doors close, people start gathering, be it a weekend or weekday. By midday, the temple grounds are full, everyone waiting for the annadanam, the prasad, a full meal served on a banana leaf. It is believed that Shiva once disguised himself as a devotee here and came to eat the meal, and ever since, sponsoring meals here has been considered a revered act: a meal meant as much for the divine as for the body." },
     ],
   },
   // ------------------------------------------------------------------ 07 Kayaking
@@ -176,10 +176,10 @@ export const SECTIONS: Section[] = [
     beats: [
       { scene: "open", text: "A few kilometres from the temple, serene backwaters await. Away from the city crowd and the usual touristy kayaking, this stretch is raw and rustic, almost private." },
       { scene: "canal", text: "From wide, bright stretches lined by coconut groves with stronger currents, to narrow streams through the villages, you navigate the mesh-like canals, gliding so close through the village life of Kerala that you feel part of it. Kids wave with their whole hands calling out “tata,” elders sit in their courtyard watching the creek pass by," },
-      { scene: "ducks", text: "when a flock of ducks swims across the path, scattering as your kayaks slip through." },
+      { scene: "ducks", text: "and a flock of ducks swims across, scattering as your kayaks slip through." },
       { scene: "homestay", para: true, text: "The backwaters run green, silently through the palms and mangroves, with just the sounds of birdsong and paddle splashes, and a sweet fragrance hanging in the air (apparently from the flowers of a tree called the ‘suicide’ tree). The landscape changes every hundred metres: village homes give way to coconut canopies, then to open water perfect for basking in the sun. Luxury homestays with houseboats moored alongside" },
       { scene: "grass", text: "give way to narrow streams through tall grasses, slipping beneath a tree fallen across the canal." },
-      { scene: "sunset", para: true, text: "As the sun softens and the sky changes colour, you climb out soaked, in water and in everything else. The calm, so deep, the immersion so complete, that it takes a while to come back to the outer world." },
+      { scene: "sunset", para: true, text: "As the sun softens and the light turns amber, you climb out soaked, in water and in everything else. The calm, so deep, the immersion so complete, that it takes a while to come back to the outer world." },
     ],
   },
   // ------------------------------------------------------------------ 08 Water lilies
@@ -204,7 +204,7 @@ export const SECTIONS: Section[] = [
           { from: [60, 72], via: [70, 54], to: [104, 30], w: 3.8, dur: 10, delay: 6.5 }] }] },
     },
     beats: [
-      { scene: "field", text: "After the immersive experiences of the villages, there is one more nature trail that can’t be missed during this time: the famous water lilies. Further on, deeper and farther from Vaikom, sits a quiet, vast field of water lilies, far away from tourists. Hardly known, barely findable even on Google Maps, it’s the Paral bund of Changanassery." },
+      { scene: "field", text: "After the immersive experiences of the villages, there is one more trail worth making at this time of year: the famous water lilies. Further on, deeper and farther from Vaikom, sits a quiet, vast field of water lilies, far away from tourists. Hardly known, barely findable even on Google Maps, it’s the Paral bund of Changanassery." },
       { scene: "road", para: true, text: "The lilies are night bloomers, folding shut as the sky brightens, so the journey starts when it is still pitch dark outside. The village roads are dark, a little lonely, and quite eerie. The phone torches barely light the way through marshland stretching on both sides. Even the softest rustle pumps your heart faster. And that’s when you hear the Suprabhatam by P Susheela playing at a distance across the marsh, a lull that comforts you through the trail.", hint: "Move your torch" },
       { scene: "field", text: "The lilies stay a secret until the very end of the road. Then, all at once, there they are: a massive stretch of water lilies, all around, as far as the eye can reach." },
       { scene: "boatman", text: "Not a single tourist. Just a couple of boatmen waiting at the water’s edge. The sky changes colour by the minute, and below it lies this vast pink stretch of flowers with white egrets lifting off and flying across them in patches." },
@@ -263,7 +263,7 @@ export const SECTIONS: Section[] = [
       { scene: "race", para: true, text: "Then the race. Four boats in each heat. There are no blue or red teams. Everyone is in white, with the same energy. The singers in each boat pump that energy with song and beat, and the rowers row to it. The songs were written by poets sitting on the boats themselves, so the beat follows the oars and the oars follow the beat, each driving the other." },
       { scene: "oars", text: "As each heat crosses the finish line, the winning crew raises its oars high into the air." },
       { scene: "river", para: true, text: "The air is always thick with excitement; people wade into the river up to their waists to beat the heat and cheer for their boats. And amid all, Mahabali arrives, round-bellied, heavy, his make-up dripping in the heat, and his cane umbrella resting on his shoulder, cheering the crowd." },
-      { scene: "sunset", text: "The sun eventually lowers and softens, the sky changes colour, a cool breeze comes off the river, the race going on till it gets dark, and with the final race, the Onam season officially comes to an end." },
+      { scene: "sunset", text: "The sun eventually lowers and softens, a cool breeze comes off the river, the race goes on till it gets dark, and with the final race, the Onam season officially comes to an end." },
     ],
   },
 ];

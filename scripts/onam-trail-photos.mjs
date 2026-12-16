@@ -24,7 +24,6 @@ export const FOLDERS = {
   s01: "Arriving by water", s02: "Fort Kochi", s03: "Jew Town", s04: "Islands of kochi", s05: "Trikakara",
   s06: "Vaikom", s07: "Kayakinh", s08: "Water Lilly", s09: "Aranmula", s10: "Boat race",
 };
-// The Islands of Kochi gallery also ends with s01-n01 (the nets with the port beyond); the page reuses that file.
 const SKIP = ["s01-5"];   // left out at Barnali's request: the container cranes in Arriving by water
 const out = async (src, sec, n) => {
   const base = path.join(OUT, `${sec}-n${String(n).padStart(2, "0")}`);
@@ -43,5 +42,8 @@ if (fs.existsSync(NUM)) {
       await out(path.join(d, f), sec, parseInt(f, 10));
     }
   }
+  // added later, shared in chat: edited-trail-numbered/added/"sNN-M name.jpg" → sNN-nMM
+  const ADD = path.join(NUM, "..", "added");
+  if (fs.existsSync(ADD)) for (const f of fs.readdirSync(ADD).filter((x) => /^s\d\d-\d+/.test(x))) await out(path.join(ADD, f), f.slice(0, 3), parseInt(f.slice(4), 10));
   console.log(" numbered done");
 }

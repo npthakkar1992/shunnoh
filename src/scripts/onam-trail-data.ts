@@ -50,12 +50,11 @@ const n = (sec: string, alts: string[]): Photo[] =>
   alts.map((alt, i) => { const b = `${P}/${sec}-n${String(i + 1).padStart(2, "0")}`; return { src: `${b}.webp`, sm: `${b}-sm.webp`, alt }; });
 
 const PHOTOS: Record<string, Photo[]> = {
-  // no. 1 (the nets with the port beyond) is shown last in the Islands of Kochi instead; no. 5 (container cranes) is left out, both at Barnali's request
-  s01: n("s01", ["", "Old houses and a church along the water", "A Chinese net beside the red-roofed waterfront", "A tree-covered islet in the backwater"]).slice(1),
+  // no. 5 (container cranes) is left out at Barnali's request
+  s01: n("s01", ["Chinese nets on the shore, the port cranes beyond", "Old houses and a church along the water", "A Chinese net beside the red-roofed waterfront", "A tree-covered islet in the backwater"]),
   s02: n("s02", ["A painted house on a Fort Kochi corner", "St Francis Church, where Vasco da Gama was first buried", "A cyclist on a rain-washed street of old colonial houses", "A yellow window behind banana leaves", "The Old Harbour Hotel under its rain trees", "A cobbled lane of low yellow houses"]),
   s03: n("s03", ["The clock tower of the Paradesi synagogue", "An antique shop crowded with masks and brass lamps", "The Mattancherry palace after the rain", "A rainy lane in Jew Town", "Blue shutters and a yellow front in Jew Town", "Inside the synagogue: hand-painted tiles and hanging lamps"]),
-  s04: [...n("s04", ["Palms mirrored in the still water beside a bund", "Brunch by the backwater as a sail drifts past", "A boatman pulling his canoe through the hyacinth", "Fields of water hyacinth under the palms"]),
-        n("s01", ["Chinese nets on the shore, the port cranes beyond"])[0]],
+  s04: n("s04", ["Palms mirrored in the still water beside a bund", "Brunch by the backwater as a sail drifts past", "A boatman pulling his canoe through the hyacinth", "Fields of water hyacinth under the palms", "A Chinese net at dusk, its lamp lit, mirrored in still water"]),
   s05: n("s05", ["Caparisoned elephants under the pavilion at Thrikkakara", "An elephant led through the temple grounds", "The wall of oil lamps lit for the evening", "The Abode of Mahabali, dressed in flowers", "The percussion ensemble at night", "The Onam feast served in long rows"]),
   s06: n("s06", ["The gatehouse of the Vaikom Mahadeva temple between its lamp towers", "Drummers leading a procession around the temple", "The temple roofs from the sand courtyard"]),
   s07: n("s07", ["A kayaker on glassy water under the evening sky", "The bow of a kayak pointing across open water to a line of palms", "A boat moored under the palms", "Paddling beneath tall coconut palms", "Ducks crossing beside a fallen tree"]),
@@ -75,7 +74,7 @@ const first: Stop = {
   summary: "A ride that sails you far from the city, past rafts of hyacinth and trees lining the shore, watching the scale and action of the port, close enough to feel it, far enough to be a spectator.",
   paras: [
     "It starts with landing in Kochi, a city that owns its present as much as its past. It’s that time of the year when the city is in full action, shops on heavy discounts, restaurants flaunting Onam sadya on their menus, and the streets fill with mundu-clad men and jasmine-haired women in white sarees.",
-    "But the whole buzz of the city falls away the moment the water metro’s doors slide shut, starting the miraculously aesthetic journey. The boat parts rafts of hyacinth, nodding their pale lilac flowers as it moves ahead. Old trees along the banks lean so low that they touch their own reflections, and five-star properties run their lawns straight down to the water’s edge. But, with a turn the scene changes and the port comes on display. Cranes stand over anchored cargo ships, their scale so massive that lorry-sized containers look no bigger than a piece of candy. And the iconic Chinese nets appear, hanging on the shore, signalling you have arrived.",
+    "But the whole buzz of the city falls away the moment the water metro’s doors slide shut, and the aesthetic journey begins. The boat parts rafts of hyacinth, nodding their pale lilac flowers as it moves ahead. Old trees along the banks lean so low that they touch their own reflections, and five-star properties run their lawns straight down to the water’s edge. But, with a turn the scene changes and the port comes on display. Cranes stand over anchored cargo ships, their scale so massive that lorry-sized containers look no bigger than a piece of candy. And then the iconic Chinese nets appear, hanging on the shore, signalling you have arrived.",
   ],
   photos: PHOTOS.s01, ...PREVIEW.s01,
 };
